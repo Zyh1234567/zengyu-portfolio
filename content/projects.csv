@@ -1,0 +1,3 @@
+id,enabled,order,category,titleZh,titleEn,cover,gallery,tools,year,descriptionZh,descriptionEn
+umbrella-carbon,TRUE,1,DESIGN,碳纤维雨伞详情页视觉,Carbon Fiber Umbrella Visuals,/images/projects/umbrella-carbon/cover.jpg,/images/projects/umbrella-carbon/01.jpg|/images/projects/umbrella-carbon/02.jpg,Photoshop|Blender|AI,2026,围绕轻量、抗风、材质结构进行电商视觉转化。,E-commerce visuals focused on lightweight structure and wind resistance.
+pool-robot,TRUE,2,DEV,泳池机器人场景视觉,Pool Robot Scene Visuals,/images/projects/pool-robot/cover.jpg,/images/projects/pool-robot/01.jpg|/images/projects/pool-robot/02.jpg,AI|Photoshop,2026,围绕泳池清洁场景进行产品视觉转化。,Product visuals for pool cleaning scenarios.
