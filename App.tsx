@@ -27,6 +27,7 @@ function App() {
   const [copied, setCopied] = useState<string | null>(null);
   
   const [portfolioCategory, setPortfolioCategory] = useState<string>('All');
+  const [isArticleDetailOpen, setIsArticleDetailOpen] = useState(false);
   
   const [gravityActive, setGravityActive] = useState(false);
 
@@ -75,6 +76,7 @@ function App() {
 
   // Scroll to top when activeTab changes
   useEffect(() => {
+    setIsArticleDetailOpen(false);
     window.scrollTo(0, 0);
   }, [activeTab]);
 
@@ -451,6 +453,12 @@ function App() {
     }
 
     startViewTransition(() => {
+      // 从顶部导航进入作品页时，默认回到“全部”分类。
+      // 从首页分类入口进入作品页时，仍然由 handleHeroNavigation 保留指定分类。
+      if (tab === 'portfolio') {
+        setPortfolioCategory('All');
+      }
+
       setActiveTab(tab);
     });
   };
@@ -458,9 +466,11 @@ function App() {
   const content = CONTACT_DATA[language];
 
   const contactInfo = {
-    email: content.email || 'your.email@example.com',
-    wechat: content.socials?.wechat || 'YourWeChatID',
-    qq: 'YourQQ',
+    wechat: content.wechat || content.socials?.wechat || '13684950887',
+    qq: content.qq || content.socials?.qq || '1042865014',
+    email: content.email || '1042865014@qq.com',
+    wechatQr: content.qrCodes?.wechat || '/images/contact/wechat.jpg',
+    qqQr: content.qrCodes?.qq || '/images/contact/qq.jpg',
   };
 
   const handleCopyContact = async (value: string, type: string) => {
@@ -488,9 +498,9 @@ function App() {
         );
       case 'portfolio':
         return (
-          <div className="pt-20 w-full max-w-[96vw] mx-auto">
-             <div className="mb-24">
-               <h1 className="text-[8vw] leading-none font-black mb-8 text-black dark:text-white transition-colors duration-300">
+          <div className="pt-4 w-full max-w-[96vw] mx-auto">
+             <div className="mb-10 md:mb-12">
+               <h1 className="text-[8vw] leading-none font-black mb-6 text-black dark:text-white transition-colors duration-300">
                  {PORTFOLIO_PAGE_DATA[language].title}
                </h1>
                <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-2xl font-medium transition-colors duration-300">
@@ -502,16 +512,18 @@ function App() {
         );
       case 'articles':
         return (
-          <div className="pt-20 w-full max-w-[96vw] mx-auto">
-             <div className="mb-24 flex flex-col items-center text-center">
-               <h1 className="text-[8vw] leading-none font-black mb-8 text-black dark:text-white transition-colors duration-300">
-                 {ARTICLES_PAGE_DATA[language].title}
-               </h1>
-               <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-2xl font-medium transition-colors duration-300">
-                 {ARTICLES_PAGE_DATA[language].description}
-               </p>
-             </div>
-             <ArticleSection language={language} />
+          <div className="pt-4 w-full max-w-[96vw] mx-auto">
+             {!isArticleDetailOpen && (
+               <div className="mb-10 md:mb-12 flex flex-col items-center text-center">
+                 <h1 className="text-[8vw] leading-none font-black mb-6 text-black dark:text-white transition-colors duration-300">
+                   {ARTICLES_PAGE_DATA[language].title}
+                 </h1>
+                 <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-2xl font-medium transition-colors duration-300">
+                   {ARTICLES_PAGE_DATA[language].description}
+                 </p>
+               </div>
+             )}
+             <ArticleSection language={language} onDetailChange={setIsArticleDetailOpen} />
           </div>
         );
       case 'about':
@@ -522,32 +534,15 @@ function App() {
         );
       case 'contact':
         return (
-           <div className="pt-32 w-full max-w-5xl mx-auto text-center animate-fade-in px-4">
-              <h1 className="text-[12vw] font-black mb-12 leading-none text-black dark:text-white transition-colors duration-300">
+           <div className="pt-16 w-full max-w-5xl mx-auto text-center animate-fade-in px-4">
+              <h1 className="text-[12vw] font-black mb-8 leading-none text-black dark:text-white transition-colors duration-300">
                 {content.hello}
               </h1>
-              <p className="text-3xl text-gray-500 dark:text-gray-400 mb-20 max-w-3xl mx-auto leading-relaxed font-medium transition-colors duration-300">
+              <p className="text-3xl text-gray-500 dark:text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed font-medium transition-colors duration-300">
                 {content.intro}
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                 {/* Email */}
-                 <a
-                    href={`mailto:${contactInfo.email}`}
-                    className="block p-12 border-2 border-gray-100 dark:border-gray-800 rounded-[2rem] group cursor-pointer hover:border-orange-500 transition-colors duration-300"
-                 >
-                    <Mail size={48} className="mx-auto mb-6 text-gray-400 group-hover:text-orange-500 transition-colors duration-300" />
-                    <h3 className="text-2xl font-bold mb-2 text-black dark:text-white transition-colors duration-300">
-                      {content.emailMeLabel}
-                    </h3>
-                    <p className="text-lg opacity-70 text-gray-500 dark:text-gray-400 transition-colors duration-300 select-text">
-                      {contactInfo.email}
-                    </p>
-                    <p className="mt-4 text-xs font-mono text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {language === 'zh' ? '点击打开邮箱' : 'Click to email'}
-                    </p>
-                 </a>
-
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                  {/* WeChat */}
                  <button
                     type="button"
@@ -556,7 +551,7 @@ function App() {
                  >
                     <MessageCircle size={48} className="mx-auto mb-6 text-gray-400 group-hover:text-[#07C160] transition-colors duration-300" />
                     <h3 className="text-2xl font-bold mb-2 text-black dark:text-white transition-colors duration-300">
-                      {language === 'zh' ? '微信' : 'WeChat'}
+                      {content.wechatLabel || (language === 'zh' ? '微信' : 'WeChat')}
                     </h3>
                     <p className="text-lg opacity-70 text-gray-500 dark:text-gray-400 transition-colors duration-300">
                       {contactInfo.wechat}
@@ -568,7 +563,7 @@ function App() {
 
                     <div className="absolute left-1/2 bottom-full mb-5 w-44 -translate-x-1/2 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-black/95 p-3 shadow-2xl opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 z-20">
                       <img
-                        src="/wechat-qr.png"
+                        src={contactInfo.wechatQr}
                         alt="WeChat QR Code"
                         className="w-full aspect-square rounded-xl object-cover bg-gray-100 dark:bg-gray-900"
                       />
@@ -586,7 +581,7 @@ function App() {
                  >
                     <CircleUserRound size={48} className="mx-auto mb-6 text-gray-400 group-hover:text-[#12B7F5] transition-colors duration-300" />
                     <h3 className="text-2xl font-bold mb-2 text-black dark:text-white transition-colors duration-300">
-                      QQ
+                      {content.qqLabel || 'QQ'}
                     </h3>
                     <p className="text-lg opacity-70 text-gray-500 dark:text-gray-400 transition-colors duration-300">
                       {contactInfo.qq}
@@ -598,7 +593,7 @@ function App() {
 
                     <div className="absolute left-1/2 bottom-full mb-5 w-44 -translate-x-1/2 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-black/95 p-3 shadow-2xl opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 z-20">
                       <img
-                        src="/qq-qr.png"
+                        src={contactInfo.qqQr}
                         alt="QQ QR Code"
                         className="w-full aspect-square rounded-xl object-cover bg-gray-100 dark:bg-gray-900"
                       />
@@ -607,6 +602,23 @@ function App() {
                       </p>
                     </div>
                  </button>
+
+                 {/* Email */}
+                 <a
+                    href={`mailto:${contactInfo.email}`}
+                    className="block p-12 border-2 border-gray-100 dark:border-gray-800 rounded-[2rem] group cursor-pointer hover:border-orange-500 transition-colors duration-300"
+                 >
+                    <Mail size={48} className="mx-auto mb-6 text-gray-400 group-hover:text-orange-500 transition-colors duration-300" />
+                    <h3 className="text-2xl font-bold mb-2 text-black dark:text-white transition-colors duration-300">
+                      {content.emailMeLabel}
+                    </h3>
+                    <p className="text-lg opacity-70 text-gray-500 dark:text-gray-400 transition-colors duration-300 select-text">
+                      {contactInfo.email}
+                    </p>
+                    <p className="mt-4 text-xs font-mono text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      {language === 'zh' ? '点击打开邮箱' : 'Click to email'}
+                    </p>
+                 </a>
               </div>
            </div>
         )
@@ -640,7 +652,7 @@ function App() {
       />
 
       {/* Main Content Area */}
-      <main className="w-full pt-40 pb-32 vt-page">
+      <main className="w-full pt-28 pb-24 vt-page">
          <div key={activeTab} className="animate-fade-in">
            {renderContent()}
          </div>

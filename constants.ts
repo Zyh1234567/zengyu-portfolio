@@ -1,20 +1,19 @@
-import { Category, Project, Experience, Skill, Language, HonorsData, Article, ArticleCategory } from './types';
-import { Sparkles, Image, History, Send } from 'lucide-react';
+import { Project, Language, Article, ArticleCategory } from './types';
 import { PROJECT_DATA } from './src/data/projects';
 import { ARTICLE_DATA } from './src/data/articles';
 
 export const CATEGORY_LABELS: Record<Language, Record<string, string>> = {
   zh: {
     'All': '全部',
-    'Videography': '电商详情', // Renamed
-    'Graphics & UI': '建模渲染',
-    'Photography': '静态摄影', // Renamed
+    'Videography': '电商详情',
+    '3D / Rendering': '建模渲染',
+    'Photography': '静态摄影',
     'Development': 'AI动静态'
   },
   en: {
     'All': 'All',
     'Videography': 'Videography',
-    'Graphics & UI': 'Graphics & UI',
+    '3D / Rendering': 'Graphics & UI',
     'Photography': 'Photography',
     'Development': 'Development'
   }
@@ -23,20 +22,20 @@ export const CATEGORY_LABELS: Record<Language, Record<string, string>> = {
 export const ARTICLE_LABELS: Record<Language, Record<string, string>> = {
   zh: {
     'All': '全部',
-    [ArticleCategory.DIT]: '3D｜建模渲染',
-    [ArticleCategory.LUNA]: '视觉｜电商页面',
-    [ArticleCategory.TALK]: 'AI｜提示词实验',
-    [ArticleCategory.AFTER8]: '设计｜图案与包装',
-    [ArticleCategory.SERENITY]: '记录｜文章随笔'
+    [ArticleCategory.DIT]: '建模渲染',
+    [ArticleCategory.LUNA]: '产品视觉',
+    [ArticleCategory.TALK]: 'AI视觉',
+    [ArticleCategory.AFTER8]: '其他探索',
+    [ArticleCategory.SERENITY]: '其他探索'
   },
   en: {
-  All: 'All',
-  [ArticleCategory.DIT]: '3D | Rendering',
-  [ArticleCategory.LUNA]: 'Visual | E-commerce',
-  [ArticleCategory.TALK]: 'AI | Prompt Experiments',
-  [ArticleCategory.AFTER8]: 'Design | Patterns & Packaging',
-  [ArticleCategory.SERENITY]: 'Notes | Articles',
-}
+    'All': 'All',
+    [ArticleCategory.DIT]: '3D / Rendering',
+    [ArticleCategory.LUNA]: 'Product Visual',
+    [ArticleCategory.TALK]: 'AI Visual',
+    [ArticleCategory.AFTER8]: 'Exploration',
+    [ArticleCategory.SERENITY]: 'Exploration'
+  }
 };
 
 export const PROJECTS: Record<Language, Project[]> = {
@@ -44,7 +43,6 @@ export const PROJECTS: Record<Language, Project[]> = {
     id: p.id,
     ...p.common,
     ...p.zh,
-    // Inject bilingual title for fallback UI
     bilingualTitle: {
       zh: p.zh.title,
       en: p.en.title
@@ -54,7 +52,6 @@ export const PROJECTS: Record<Language, Project[]> = {
     id: p.id,
     ...p.common,
     ...p.en,
-    // Inject bilingual title for fallback UI
     bilingualTitle: {
       zh: p.zh.title,
       en: p.en.title

@@ -43,6 +43,35 @@ const uniqueList = (items: string[]) => {
   return Array.from(new Set(items.map((item) => item.trim()).filter(Boolean)));
 };
 
+const getPortfolioCategoryLabel = (language: Language, category: string) => {
+  const labelMap: Record<Language, Record<string, string>> = {
+    zh: {
+      All: '全部',
+      [Category.VIDEO]: '产品视觉',
+      [Category.DESIGN]: '建模渲染',
+      [Category.PHOTO]: '静态摄影',
+      [Category.DEV]: 'AI视觉',
+      Videography: '产品视觉',
+      'Graphics & UI': '建模渲染',
+      Photography: '静态摄影',
+      Development: 'AI视觉'
+    },
+    en: {
+      All: 'All',
+      [Category.VIDEO]: 'Product Visual',
+      [Category.DESIGN]: '3D / Rendering',
+      [Category.PHOTO]: 'Product Photography',
+      [Category.DEV]: 'AI Visual',
+      Videography: 'Product Visual',
+      'Graphics & UI': '3D / Rendering',
+      Photography: 'Product Photography',
+      Development: 'AI Visual'
+    }
+  };
+
+  return labelMap[language]?.[category] || CATEGORY_LABELS[language]?.[category] || category;
+};
+
 const toProject = (item: GeneratedProjectItem, language: Language): Project => {
   const title = item.title?.[language] || item.title?.zh || item.title?.en || item.id;
   const description =
@@ -265,19 +294,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
               }
             `}
           >
-            {CATEGORY_LABELS[language][cat] || cat}
+            {getPortfolioCategoryLabel(language, cat)}
           </button>
         ))}
       </div>
 
       {/* Grid */}
-      <div
-        className={`grid grid-cols-1 ${
-          filter === 'All'
-            ? 'md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12'
-            : 'md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16'
-        }`}
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
         {filteredProjects.map((project) => (
           <div
             key={project.id}
@@ -319,7 +342,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
             ) : (
               <>
                 {/* Card Image */}
-                <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-gray-800 mb-6 overflow-hidden rounded-2xl relative shadow-none border border-transparent transition-all duration-500 group-hover:shadow-2xl dark:group-hover:shadow-none dark:group-hover:border-white/20 transform-gpu">
+                <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-gray-800 mb-5 overflow-hidden rounded-2xl relative shadow-none border border-transparent transition-all duration-500 group-hover:shadow-2xl dark:group-hover:shadow-none dark:group-hover:border-white/20 transform-gpu">
                   {project.image && !project.image.includes('picsum') ? (
                     <img
                       src={project.image}
@@ -346,9 +369,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                     <div className="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-gray-800 p-8 text-center">
                       <div>
                         <h4
-                          className={`${
-                            filter === 'All' ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'
-                          } font-black text-gray-400 dark:text-gray-600 mb-2 leading-tight`}
+                          className="text-xl md:text-2xl font-black text-gray-400 dark:text-gray-600 mb-2 leading-tight"
                         >
                           {project.title}
                           <br />
@@ -364,22 +385,30 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                   )}
 
                   <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white dark:bg-black dark:text-white px-3 py-1 md:px-4 md:py-2 text-xs md:text-sm font-bold uppercase tracking-wider rounded-lg shadow-sm border border-transparent dark:border-white/10">
-                    {CATEGORY_LABELS[language][project.category] || project.category}
+                    {getPortfolioCategoryLabel(language, project.category)}
                   </div>
                 </div>
 
                 {/* Card Content */}
                 <div className="flex justify-between items-start border-b-2 border-gray-100 dark:border-gray-800 pb-6 group-hover:border-black dark:group-hover:border-white transition-colors duration-300 mt-auto">
-                  <div className="pr-4 md:pr-8">
+                  <div className="min-w-0 flex-1 pr-4 md:pr-8">
                     <h3
-                      className={`${
-                        filter === 'All' ? 'text-xl md:text-2xl' : 'text-2xl md:text-4xl'
-                      } font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors`}
+                      className="text-xl md:text-2xl truncate font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors"
+                      title={project.title}
                     >
                       {project.title}
                     </h3>
 
-                    <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed font-medium transition-colors">
+                    <p
+                      className="overflow-hidden text-base md:text-lg text-gray-500 dark:text-gray-400 leading-[1.6] font-medium transition-colors"
+                      style={{
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        height: '3.2em'
+                      }}
+                      title={project.description}
+                    >
                       {project.description}
                     </p>
                   </div>
@@ -391,11 +420,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
 
                 {/* Tags */}
                 {project.category !== Category.PHOTO && (
-                  <div className="mt-4 flex flex-wrap gap-2 md:gap-3">
+                  <div className="mt-4 flex min-h-[28px] flex-wrap items-center gap-2 md:gap-3">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] md:text-xs font-bold font-mono text-gray-400 dark:text-gray-500 uppercase tracking-wider border border-gray-200 dark:border-gray-800 px-2 py-1 rounded-md"
+                        className="inline-flex h-7 items-center rounded-md border border-gray-200 dark:border-gray-800 px-2 text-[10px] md:text-xs font-bold font-mono leading-none text-gray-400 dark:text-gray-500 uppercase tracking-wider"
                       >
                         #{tag}
                       </span>
@@ -664,8 +693,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                         <div className="mb-8 md:mb-12">
                           <div className="flex items-center gap-3 mb-4">
                             <span className="px-4 py-1.5 bg-black dark:bg-white text-white dark:text-black text-sm font-bold uppercase rounded-md">
-                              {CATEGORY_LABELS[language][displayProject.category] ||
-                                displayProject.category}
+                              {getPortfolioCategoryLabel(language, displayProject.category)}
                             </span>
 
                             <span className="text-gray-500 font-mono text-sm uppercase font-bold tracking-widest">

@@ -9,17 +9,52 @@ interface TimelineSectionProps {
   language: Language;
 }
 
+const UNLOCK_STORAGE_KEY = 'timeline-unlock-expire-at';
+const UNLOCK_DURATION_MS = 30 * 60 * 1000;
+
+const getStoredUnlockState = () => {
+  if (typeof window === 'undefined') return false;
+
+  const expireAt = Number(window.localStorage.getItem(UNLOCK_STORAGE_KEY));
+
+  if (!expireAt || Number.isNaN(expireAt)) {
+    return false;
+  }
+
+  if (Date.now() < expireAt) {
+    return true;
+  }
+
+  window.localStorage.removeItem(UNLOCK_STORAGE_KEY);
+  return false;
+};
+
+const saveUnlockState = () => {
+  if (typeof window === 'undefined') return;
+
+  window.localStorage.setItem(
+    UNLOCK_STORAGE_KEY,
+    String(Date.now() + UNLOCK_DURATION_MS)
+  );
+};
+
 export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) => {
   const content = EDUCATION_DATA[language];
   const experiences = content.experiences;
   const honors = content.honors;
+  const displayName = language === 'zh' ? '曾渝洪' : 'Zeng Yuhong';
+  const roleTitle = language === 'zh' ? '3D设计师 / 电商视觉设计师' : '3D Designer / E-commerce Visual Designer';
+  const roleSummary = language === 'zh' ? '产品渲染 · 主图设计 · 详情页视觉' : 'Product Rendering · Hero Image Design · Detail Page Visuals';
+  const workExperienceTitle = language === 'zh' ? '工作经历' : 'Work Experience';
+  const resumeHref = '/resume/zengyuhong-resume.png';
+  const educationInline = (honors?.titles || []).join(' · ');
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isRendered, setIsRendered] = useState(false);
   
   // Lock State
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(() => getStoredUnlockState());
   const [inputAnswer, setInputAnswer] = useState('');
   const [isError, setIsError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -56,9 +91,9 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) =>
 
   const handleUnlockSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (inputAnswer.trim() === '康') {
+    if (inputAnswer.trim() === '洪') {
       setIsSuccess(true);
-      decryptPayload(inputAnswer.trim());
+      decryptPayload();
       // 1. Show Green Success State
       setTimeout(() => {
         setIsExploding(true);
@@ -70,6 +105,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) =>
       
       // 3. Unlock after explosion finishes (overlap last 0.3s)
       setTimeout(() => {
+        saveUnlockState();
         setIsUnlocked(true);
       }, 600 + 700);
     } else {
@@ -176,7 +212,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) =>
                {language === 'zh' ? '答案错误' : 'Incorrect Answer'}
              </p>
            )}
-           <p className="mt-6 text-sm font-bold text-gray-400 animate-pulse">可以在联系页面点击公众号联系我 ;-)</p>
+           <p className="mt-6 text-sm font-bold text-gray-400 animate-pulse">可以在联系页面点击联系我 ;-)</p>
         </div>
       </div>
     );
@@ -203,19 +239,78 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) =>
               <h2 className="text-5xl md:text-6xl lg:text-8xl font-black mb-6 md:mb-8 leading-none text-black dark:text-white transition-colors duration-300">
                 {content.title}
               </h2>
-              <p className="text-gray-500 dark:text-gray-400 text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 md:mb-12 font-medium transition-colors duration-300 max-w-xl">
-                {content.about}
-              </p>
-              
-              {/* STATUS: Hourglass */}
-              <div className="flex items-center gap-4 md:gap-6 mt-4 md:mt-8 bg-gray-50 dark:bg-gray-900 lg:bg-transparent lg:dark:bg-transparent p-4 lg:p-0 rounded-2xl lg:rounded-none">
-                 <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shrink-0">
-                    <Hourglass className="w-6 h-6 md:w-8 md:h-8 text-black dark:text-white animate-[spin_3s_linear_infinite]" />
-                 </div>
-                 <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-black dark:text-white transition-colors leading-tight">
-                   {content.openToWork}
-                 </h3>
+
+              <div className="mb-8 md:mb-10 border-b-2 border-gray-100 dark:border-gray-800 pb-8 md:pb-10">
+                <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch lg:justify-between">
+                  <div className="min-w-0">
+                    <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white leading-none mb-4 transition-colors duration-300">
+                      {displayName}
+                    </h3>
+                    <p className="text-xl md:text-2xl font-bold text-black dark:text-gray-100 mb-3 transition-colors duration-300">
+                      {roleTitle}
+                    </p>
+                    <p className="text-base md:text-lg font-medium text-gray-500 dark:text-gray-400 transition-colors duration-300 mb-4">
+                      {roleSummary}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:text-base">
+                      <span className="font-black text-black dark:text-white transition-colors duration-300">
+                        {content.titlesLabel}
+                      </span>
+                      <span className="font-medium text-gray-500 dark:text-gray-400 transition-colors duration-300">
+                        {educationInline}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-start gap-5 lg:gap-0 lg:relative lg:min-h-full lg:w-[210px] lg:shrink-0">
+                    <div className="flex items-center gap-4 md:gap-5 bg-gray-50 dark:bg-gray-900 lg:bg-transparent lg:dark:bg-transparent p-4 lg:p-0 rounded-2xl lg:rounded-none lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2">
+                       <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shrink-0">
+                          <Hourglass className="w-6 h-6 md:w-8 md:h-8 text-black dark:text-white animate-[spin_3s_linear_infinite]" />
+                       </div>
+                       <h3 className="text-xl md:text-2xl font-bold text-black dark:text-white transition-colors leading-tight">
+                         {content.openToWork}
+                       </h3>
+                    </div>
+
+                    <a 
+                      href={resumeHref}
+                      download
+                      className="group inline-flex items-center gap-2 md:gap-4 text-lg md:text-2xl font-bold text-black dark:text-white hover:opacity-70 transition-opacity border-b-2 border-black dark:border-white pb-1 mt-6 lg:mt-0 lg:absolute lg:left-0 lg:bottom-0"
+                    >
+                      <span>{content.viewHonorsLabel}</span>
+                      <div className="transform transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2">
+                         <ArrowUpRight size={20} className="md:w-7 md:h-7" />
+                      </div>
+                    </a>
+                  </div>
+                </div>
               </div>
+
+              <div className="mb-8 md:mb-10 border-b-2 border-gray-100 dark:border-gray-800 pb-8 md:pb-10">
+                <h4 className="text-lg md:text-xl font-black text-black dark:text-white mb-4 transition-colors duration-300">
+                  {language === 'zh' ? '关于我' : 'About Me'}
+                </h4>
+                <p className="text-gray-500 dark:text-gray-400 text-lg md:text-xl leading-relaxed font-medium transition-colors duration-300 max-w-xl">
+                  {content.about}
+                </p>
+              </div>
+
+              <div className="mb-8 md:mb-10 border-b-2 border-gray-100 dark:border-gray-800 pb-8 md:pb-10">
+                <h4 className="text-lg md:text-xl font-black text-black dark:text-white mb-4 transition-colors duration-300">
+                  {content.scholarshipsLabel}
+                </h4>
+                <div className="flex flex-wrap gap-3">
+                  {(honors?.scholarships || []).map((item, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex min-h-[40px] items-center rounded-full border border-gray-200 dark:border-gray-700 px-4 py-2 text-sm md:text-base font-bold text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-900 transition-colors"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -223,44 +318,64 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ language }) =>
         {/* Right List: Experiences */}
         <div className="lg:col-span-8 pt-0 lg:pt-8 flex flex-col w-full">
           <div className="w-full h-[2px] bg-black dark:bg-white mb-8 lg:mb-12 transition-colors duration-300"></div>
-          
-          <div className="space-y-12 lg:space-y-16">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="group">
-                <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-2 md:mb-4">
-                   <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-black dark:text-white transition-colors">
-                     {exp.institution}
-                   </h3>
-                   <span className="font-mono text-gray-400 dark:text-gray-500 font-bold text-base md:text-lg mt-1 md:mt-0 transition-colors">
-                     {exp.year}
-                   </span>
-                </div>
-                
-                <div className="text-xl md:text-2xl font-bold text-black dark:text-gray-200 mb-3 md:mb-4 transition-colors">
-                  {exp.title}
-                </div>
-                
-                <p className="text-lg md:text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-3xl font-medium transition-colors">
-                  {exp.description}
-                </p>
 
-                <div className="w-full h-[2px] bg-gray-100 dark:bg-gray-800 mt-8 md:mt-12 transition-colors duration-500"></div>
-              </div>
-            ))}
-          </div>
+          {/* Work Experience */}
+          <section className="mb-14 lg:mb-20">
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-black dark:text-white mb-8 transition-colors">
+              {workExperienceTitle}
+            </h3>
 
-          {/* BUTTON: View Honors & Awards */}
-          <div className="flex justify-end mt-8">
-            <button 
-              onClick={() => setIsModalOpen(true)}
-              className="group flex items-center gap-2 md:gap-4 text-lg md:text-2xl font-bold text-black dark:text-white hover:opacity-70 transition-opacity border-b-2 border-black dark:border-white pb-1"
-            >
-              <span>{content.viewHonorsLabel}</span>
-              <div className="transform transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-2">
-                 <ArrowUpRight size={20} className="md:w-7 md:h-7" />
-              </div>
-            </button>
-          </div>
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-14">
+              {experiences.map((exp) => (
+                <div key={exp.id} className="group border-t-2 border-gray-100 dark:border-gray-800 pt-6 transition-colors duration-500">
+                  <div className="flex flex-col md:flex-row xl:flex-col md:items-baseline xl:items-start justify-between mb-3 gap-1">
+                    <h4 className="text-2xl md:text-3xl font-bold text-black dark:text-white transition-colors leading-tight">
+                      {exp.institution}
+                    </h4>
+                    <span className="font-mono text-gray-400 dark:text-gray-500 font-bold text-base md:text-lg transition-colors shrink-0">
+                      {exp.year}
+                    </span>
+                  </div>
+                  
+                  <div className="text-lg md:text-xl font-bold text-black dark:text-gray-200 mb-4 transition-colors">
+                    {exp.title}
+                  </div>
+                  
+                  <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 leading-relaxed font-medium transition-colors">
+                    {exp.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Project Experience */}
+          <section className="border-t-2 border-gray-100 dark:border-gray-800 pt-10 mb-14 lg:mb-20 transition-colors duration-500">
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-black dark:text-white mb-8 transition-colors">
+              {content.competitionsTitle}
+            </h3>
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-12">
+              {(honors?.competitions || []).map((group, idx) => (
+                <div key={idx} className="rounded-[2rem] bg-gray-50 dark:bg-gray-900 p-6 md:p-8 transition-colors duration-300">
+                  <h4 className="text-xl md:text-2xl font-black text-black dark:text-white mb-4 leading-tight">
+                    {group.level}
+                  </h4>
+                  <div className="space-y-4">
+                    {group.awards.map((award, aIdx) => {
+                      const { rank, contest } = parseAward(award);
+                      return (
+                        <p key={aIdx} className="text-base md:text-lg text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
+                          {rank ? `${rank}｜${contest}` : contest}
+                        </p>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
         </div>
       </div>
 
