@@ -49,27 +49,38 @@ const getPortfolioCategoryLabel = (language: Language, category: string) => {
       All: '全部',
       [Category.VIDEO]: '产品视觉',
       [Category.DESIGN]: '建模渲染',
-      [Category.PHOTO]: '静态摄影',
       [Category.DEV]: 'AI视觉',
+      [Category.PHOTO]: '其他探索',
       Videography: '产品视觉',
       'Graphics & UI': '建模渲染',
-      Photography: '静态摄影',
-      Development: 'AI视觉'
+      Development: 'AI视觉',
+      Photography: '其他探索'
     },
     en: {
       All: 'All',
       [Category.VIDEO]: 'Product Visual',
       [Category.DESIGN]: '3D / Rendering',
-      [Category.PHOTO]: 'Product Photography',
       [Category.DEV]: 'AI Visual',
+      [Category.PHOTO]: 'Exploration',
       Videography: 'Product Visual',
       'Graphics & UI': '3D / Rendering',
-      Photography: 'Product Photography',
-      Development: 'AI Visual'
+      Development: 'AI Visual',
+      Photography: 'Exploration'
     }
   };
 
   return labelMap[language]?.[category] || CATEGORY_LABELS[language]?.[category] || category;
+};
+
+const hasProjectMedia = (project: Project) => {
+  return Boolean(
+    project.image ||
+      project.videoUrl ||
+      project.bilibiliId ||
+      project.figmaUrl ||
+      project.websiteUrl ||
+      (project.gallery && project.gallery.length > 0)
+  );
 };
 
 const toProject = (item: GeneratedProjectItem, language: Language): Project => {
@@ -305,13 +316,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
           <div
             key={project.id}
             className={`group cursor-pointer flex flex-col h-full transform-gpu ${
-              project.category === Category.DEV
+              project.category === Category.DEV && !hasProjectMedia(project)
                 ? 'bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-2 transition-all duration-300'
                 : ''
             }`}
             onClick={() => setSelectedProject(project)}
           >
-            {project.category === Category.DEV ? (
+            {project.category === Category.DEV && !hasProjectMedia(project) ? (
               <div className="flex flex-col h-full">
                 <div className="mb-6 w-16 h-16 bg-white dark:bg-black rounded-2xl shadow-sm flex items-center justify-center text-black dark:text-white">
                   {project.icon === 'message-circle' && <MessageCircle size={32} />}
@@ -342,7 +353,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
             ) : (
               <>
                 {/* Card Image */}
-                <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-gray-800 mb-5 overflow-hidden rounded-2xl relative shadow-none border border-transparent transition-all duration-500 group-hover:shadow-2xl dark:group-hover:shadow-none dark:group-hover:border-white/20 transform-gpu">
+                <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-gray-800 mb-6 overflow-hidden rounded-2xl relative shadow-none border border-transparent transition-all duration-500 group-hover:shadow-2xl dark:group-hover:shadow-none dark:group-hover:border-white/20 transform-gpu">
                   {project.image && !project.image.includes('picsum') ? (
                     <img
                       src={project.image}
@@ -391,24 +402,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
 
                 {/* Card Content */}
                 <div className="flex justify-between items-start border-b-2 border-gray-100 dark:border-gray-800 pb-6 group-hover:border-black dark:group-hover:border-white transition-colors duration-300 mt-auto">
-                  <div className="min-w-0 flex-1 pr-4 md:pr-8">
+                  <div className="pr-4 md:pr-8">
                     <h3
-                      className="text-xl md:text-2xl truncate font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors"
-                      title={project.title}
+                      className="text-xl md:text-2xl font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors"
                     >
                       {project.title}
                     </h3>
 
-                    <p
-                      className="overflow-hidden text-base md:text-lg text-gray-500 dark:text-gray-400 leading-[1.6] font-medium transition-colors"
-                      style={{
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        height: '3.2em'
-                      }}
-                      title={project.description}
-                    >
+                    <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed font-medium transition-colors">
                       {project.description}
                     </p>
                   </div>
@@ -419,12 +420,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                 </div>
 
                 {/* Tags */}
-                {project.category !== Category.PHOTO && (
-                  <div className="mt-4 flex min-h-[28px] flex-wrap items-center gap-2 md:gap-3">
+                {(project.tags && project.tags.length > 0) && (
+                  <div className="mt-4 flex flex-wrap gap-2 md:gap-3">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex h-7 items-center rounded-md border border-gray-200 dark:border-gray-800 px-2 text-[10px] md:text-xs font-bold font-mono leading-none text-gray-400 dark:text-gray-500 uppercase tracking-wider"
+                        className="text-[10px] md:text-xs font-bold font-mono text-gray-400 dark:text-gray-500 uppercase tracking-wider border border-gray-200 dark:border-gray-800 px-2 py-1 rounded-md"
                       >
                         #{tag}
                       </span>
@@ -519,7 +520,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                     <X size={24} className="text-black dark:text-white" />
                   </button>
 
-                  {displayProject.category === Category.PHOTO ? (
+                  {displayProject.category === Category.PHOTO && !usingGeneratedProjects ? (
                     <div className="p-6 md:p-12 flex flex-col items-center min-h-full">
                       <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-4 text-center">
                         {displayProject.title}

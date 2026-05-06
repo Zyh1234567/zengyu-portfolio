@@ -4,6 +4,37 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const root = process.cwd();
+const envPath = path.join(root, '.env');
+
+function loadEnvFile() {
+  if (!fs.existsSync(envPath)) return;
+
+  const raw = fs.readFileSync(envPath, 'utf-8').replace(/^\uFEFF/, '');
+  raw.split(/\r?\n/).forEach((line) => {
+    const text = line.trim();
+    if (!text || text.startsWith('#')) return;
+
+    const equalIndex = text.indexOf('=');
+    if (equalIndex === -1) return;
+
+    const key = text.slice(0, equalIndex).trim();
+    let value = text.slice(equalIndex + 1).trim();
+
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+
+    if (key && process.env[key] === undefined) {
+      process.env[key] = value;
+    }
+  });
+}
+
+loadEnvFile();
+
 const port = Number(process.env.ADMIN_PORT || 3004);
 
 const adminHtmlPath = path.join(root, 'admin', 'index.html');
@@ -11,6 +42,7 @@ const csvPath = path.join(root, 'content', 'projects.csv');
 const syncScriptPath = path.join(root, 'scripts', 'sync-projects.cjs');
 
 const MAX_UPLOAD_BYTES = 150 * 1024 * 1024;
+const MAX_JSON_BYTES = 128 * 1024;
 
 function send(res, statusCode, body, contentType = 'text/plain; charset=utf-8') {
   res.writeHead(statusCode, { 'Content-Type': contentType });
@@ -123,15 +155,15 @@ function writeProjectsCSV(headers, rows) {
   fs.writeFileSync(csvPath, `${lines.join('\n')}\n`, 'utf-8');
 }
 
-function collectRequestBody(req) {
+function collectRequestBody(req, limit = MAX_UPLOAD_BYTES) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
 
     req.on('data', (chunk) => {
       total += chunk.length;
-      if (total > MAX_UPLOAD_BYTES) {
-        reject(new Error('上传内容过大，请先压缩图片或减少图片数量。'));
+      if (total > limit) {
+        reject(new Error('请求内容过大。'));
         req.destroy();
         return;
       }
@@ -141,6 +173,19 @@ function collectRequestBody(req) {
     req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
   });
+}
+
+async function readJSONBody(req) {
+  const buffer = await collectRequestBody(req, MAX_JSON_BYTES);
+  const text = buffer.toString('utf-8').trim();
+
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error('JSON 请求格式错误。');
+  }
 }
 
 function parseMultipart(buffer, boundary) {
@@ -236,6 +281,114 @@ function getProjectsForList() {
     .sort((a, b) => Number(a.order || 999) - Number(b.order || 999));
 }
 
+function buildTranslatePrompt(field) {
+  if (field === 'title') {
+    return [
+      '你是严格的中译英工具。',
+      '只翻译用户提供的中文作品标题。',
+      '不要提问，不要解释，不要输出“请提供内容”之类的话。',
+      '不要添加原文没有的信息，不要根据上下文脑补产品、场景或功能。',
+      '如果原文很短，也必须直接翻译。',
+      '使用简洁英文标题格式。',
+      '只返回英文标题，不要引号，不要 Markdown。'
+    ].join('\n');
+  }
+
+  return [
+    '你是严格的中译英工具。',
+    '只翻译用户提供的中文项目描述。',
+    '不要提问，不要解释，不要输出“请提供内容”之类的话。',
+    '不要添加原文没有的信息，不要根据上下文脑补产品、场景或功能。',
+    '如果原文很短，也必须直接翻译。',
+    '保持一句自然英文，不扩写卖点。',
+    '只返回英文描述，不要引号，不要 Markdown。'
+  ].join('\n');
+}
+
+function cleanTranslatedText(value) {
+  return String(value || '')
+    .trim()
+    .replace(/^```(?:\w+)?/i, '')
+    .replace(/```$/i, '')
+    .trim()
+    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, '')
+    .trim();
+}
+
+async function translateWithQwen({ text, field }) {
+  const apiKey = process.env.DASHSCOPE_API_KEY;
+  const baseUrl = (process.env.DASHSCOPE_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '');
+  const model = process.env.DASHSCOPE_MODEL || 'qwen3.6-flash';
+
+  if (!apiKey) {
+    throw new Error('缺少 DASHSCOPE_API_KEY。请检查项目根目录 .env 文件。');
+  }
+
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        {
+          role: 'system',
+          content: buildTranslatePrompt(field),
+        },
+        {
+          role: 'user',
+          content: String(text || '').trim(),
+        },
+      ],
+      temperature: 0.1,
+      top_p: 0.8,
+    }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || data.error?.message || `翻译接口请求失败：HTTP ${response.status}`);
+  }
+
+  const translated = cleanTranslatedText(data.choices?.[0]?.message?.content || '');
+
+  if (!translated) {
+    throw new Error('翻译接口没有返回有效文本。');
+  }
+
+  return translated;
+}
+
+async function handleTranslate(req, res) {
+  const body = await readJSONBody(req);
+  const text = String(body.text || '').trim();
+  const field = body.field === 'title' ? 'title' : 'description';
+
+  if (!text) {
+    sendJSON(res, 400, { ok: false, message: '请先填写中文内容。' });
+    return;
+  }
+
+  const provider = String(process.env.TRANSLATE_PROVIDER || 'qwen').toLowerCase();
+
+  if (provider !== 'qwen') {
+    sendJSON(res, 400, { ok: false, message: `暂不支持翻译服务：${provider}` });
+    return;
+  }
+
+  const translated = await translateWithQwen({ text, field });
+
+  sendJSON(res, 200, {
+    ok: true,
+    text: translated,
+    provider,
+    model: process.env.DASHSCOPE_MODEL || 'qwen3.6-flash',
+  });
+}
+
 async function handleSaveProject(req, res) {
   const contentType = req.headers['content-type'] || '';
   const boundaryMatch = contentType.match(/boundary=(.+)$/);
@@ -278,6 +431,14 @@ async function handleSaveProject(req, res) {
 
   let coverPath = existingRow.cover || '';
   let galleryPaths = existingRow.gallery || '';
+
+  if (fields.currentCover !== undefined) {
+    coverPath = fields.currentCover || '';
+  }
+
+  if (fields.currentGallery !== undefined) {
+    galleryPaths = fields.currentGallery || '';
+  }
 
   const coverFile = files.cover?.[0];
   if (coverFile) {
@@ -398,6 +559,11 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         projects: getProjectsForList(),
       });
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/translate') {
+      await handleTranslate(req, res);
       return;
     }
 

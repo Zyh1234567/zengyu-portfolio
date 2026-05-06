@@ -834,10 +834,10 @@
     }
 
     .chip-preview {
-      position: absolute;
-      left: 12px;
-      bottom: calc(100% + 8px);
-      width: 148px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 168px;
       aspect-ratio: 4 / 3;
       border-radius: 14px;
       object-fit: cover;
@@ -848,7 +848,7 @@
       transform: translateY(6px);
       pointer-events: none;
       transition: opacity 0.12s ease, transform 0.12s ease;
-      z-index: 20;
+      z-index: 9999;
     }
 
     .file-chip:hover .chip-preview {
@@ -1216,621 +1216,357 @@
         padding: 22px;
       }
     }
-  
 
-    /* === FINAL FIX: 三列底部对齐 + 中栏保存卡片完整展示 === */
+    /* === CLEAN LAYOUT V2: 单一布局系统，删除旧的多轮覆盖逻辑 === */
     :root {
-      --admin-column-height: calc(100vh - 48px);
+      --admin-frame-width: min(1500px, calc(100vw - 40px));
+      --admin-frame-height: clamp(720px, calc(100vh - 48px), 900px);
+      --admin-gap: clamp(16px, 1.45vw, 22px);
+      --admin-list-col: clamp(286px, 21vw, 320px);
+      --admin-preview-col: clamp(340px, 25vw, 390px);
     }
 
-    .layout {
-      min-height: var(--admin-column-height) !important;
-      align-items: stretch !important;
-      padding-bottom: 0 !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: var(--admin-column-height) !important;
-      min-height: var(--admin-column-height) !important;
-      max-height: none !important;
-    }
-
-    .list-column.sticky-column,
-    .preview-column.sticky-column {
-      overflow: visible !important;
-    }
-
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-    }
-
-    .mode-panel,
-    .preview-column > .panel,
-    .form-column {
-      margin-top: 0 !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .project-list {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-    }
-
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      padding-bottom: 0 !important;
-    }
-
-    .preview-column .meta-panel {
-      flex: 0 0 auto !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-      flex: 0 0 auto !important;
-      min-height: 112px !important;
-      height: auto !important;
-      padding: 22px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      overflow: visible !important;
-    }
-
-    .preview-actions {
-      width: 100% !important;
-      height: auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-      gap: 10px !important;
-    }
-
-    .preview-actions-row {
-      width: 100% !important;
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important;
-      gap: 14px !important;
-      align-items: center !important;
-    }
-
-    #saveBtn,
-    #deleteBtn {
-      width: 100% !important;
-      min-height: 48px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      margin: 0 !important;
-    }
-
-    #saveBtn {
-      background: var(--blue) !important;
-      color: #fff !important;
-      box-shadow: 0 12px 26px rgba(79, 99, 255, 0.22) !important;
-    }
-
-    #saveBtn:hover {
-      background: #3f53f6 !important;
-    }
-
-    #deleteBtn {
-      background: transparent !important;
-      color: #e36a6a !important;
-      box-shadow: none !important;
-    }
-
-    #deleteBtn:hover {
-      background: #fff5f5 !important;
-      text-decoration: none !important;
-    }
-
-    .form-column {
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-    }
-
-    /* 作品 ID / 年份输入框：统一成右侧输入框的字重和质感 */
-    .preview-meta-input,
-    .preview-meta-select {
-      width: 100% !important;
-      height: 42px !important;
-      border: 1px solid var(--border) !important;
-      background: #fafafa !important;
-      border-radius: 12px !important;
-      padding: 10px 12px !important;
-      font-family: inherit !important;
-      font-size: 15px !important;
-      font-weight: 500 !important;
-      color: #6f7684 !important;
-      line-height: 1.2 !important;
-      letter-spacing: 0 !important;
-      outline: none !important;
-      box-shadow: none !important;
-    }
-
-    .preview-meta-input::placeholder {
-      color: #8f96a3 !important;
-      font-weight: 500 !important;
-    }
-
-    .preview-meta-select {
-      cursor: pointer !important;
-      padding-right: 34px !important;
-    }
-
-    .preview-meta-input:focus,
-    .preview-meta-select:focus {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    /* 必填校验：蓝色描边 + 提示文本 */
-    input.required-error,
-    textarea.required-error,
-    select.required-error,
-    .preview-meta-input.required-error,
-    .preview-meta-select.required-error,
-    input[type="file"].required-error {
-      border-color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.045) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    input.required-error::placeholder,
-    textarea.required-error::placeholder,
-    .preview-meta-input.required-error::placeholder {
-      color: var(--blue) !important;
-      opacity: 1 !important;
-      font-weight: 800 !important;
-    }
-
-    .file-list.required-error {
-      border-color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.045) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    .file-list.required-error .file-placeholder {
-      color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.025) !important;
-      font-weight: 950 !important;
-    }
-
-    @media (max-width: 1180px) {
-      .list-column,
-      .preview-column,
-      .form-column {
-        height: auto !important;
-        min-height: 0 !important;
-      }
-
-      .preview-column .action-panel {
-        height: auto !important;
-        min-height: 132px !important;
-      }
-    }
-
-  
-    /* === Final layout fix: three columns use the same grid-row height === */
-    .layout {
-      align-items: stretch !important;
-      min-height: auto !important;
-      padding-bottom: 0 !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      position: static !important;
-      align-self: stretch !important;
-      min-height: auto !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .list-column,
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-      flex: 0 0 auto !important;
-      height: auto !important;
-      min-height: 112px !important;
-      padding: 22px !important;
-    }
-
-    .preview-actions {
-      width: 100% !important;
-    }
-
-    /* 详情图数量 / 排序：字体跟年份输入框统一 */
-    .preview-meta-value {
-      font: inherit !important;
-      font-size: 15px !important;
-      font-weight: 400 !important;
-      color: #111 !important;
-      line-height: 1.2 !important;
-    }
-
-  
-    /* === Detail polish: top tabs centered + preview meta matches form fields === */
-    .mode-panel {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-
-    .mode-panel .mode-tabs {
-      width: 100% !important;
-      justify-content: center !important;
-      gap: 34px !important;
-    }
-
-    .preview-meta {
-      display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 14px !important;
-    }
-
-    .preview-meta-field {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      background: transparent !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-    }
-
-    .preview-meta-field label {
-      font-size: 13px !important;
-      font-weight: 900 !important;
-      color: #222 !important;
-      text-transform: none !important;
-      letter-spacing: 0 !important;
-      margin: 0 !important;
-    }
-
-    .preview-meta-input,
-    .preview-meta-select {
-      width: 100% !important;
-      border: 1px solid var(--border) !important;
-      background: #fafafa !important;
-      border-radius: 16px !important;
-      padding: 14px 15px !important;
-      font: inherit !important;
-      font-size: 15px !important;
-      font-weight: 400 !important;
-      color: #111 !important;
-      line-height: 1.4 !important;
-      outline: none !important;
-      box-shadow: none !important;
-      transition: border 0.15s, background 0.15s, box-shadow 0.15s !important;
-    }
-
-    .preview-meta-input::placeholder {
-      color: #7a7f8d !important;
-      opacity: 1 !important;
-      font-weight: 400 !important;
-    }
-
-    .preview-meta-input:focus,
-    .preview-meta-select:focus {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    .preview-meta-select {
-      cursor: pointer !important;
-      padding-right: 42px !important;
-      appearance: auto !important;
-    }
-
-    .preview-meta-input[readonly] {
-      cursor: default !important;
-    }
-
-  
-    /* === Final polish: centered tabs, unified field interaction, bottom breathing room === */
-    .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      margin: 0 auto !important;
-      padding: 24px 0 64px !important;
-    }
-
-    .layout {
-      margin: 0 auto !important;
-      align-items: stretch !important;
-      min-height: calc(100vh - 112px) !important;
-      padding-bottom: 0 !important;
-    }
-
-    .mode-panel {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      padding-left: 24px !important;
-      padding-right: 24px !important;
-    }
-
-    .mode-tabs {
-      width: 100% !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 38px !important;
-      margin: 0 auto !important;
-    }
-
-    /* 兼容旧结构和新结构：作品 ID / 年份区域不要再有单独灰色块 */
-    .preview-meta-item,
-    .preview-meta-field {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      background: transparent !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      box-shadow: none !important;
-    }
-
-    .preview-meta-label,
-    .preview-meta-field label {
-      font-size: 13px !important;
-      font-weight: 900 !important;
-      color: #222 !important;
-      text-transform: none !important;
-      letter-spacing: 0 !important;
-      margin: 0 !important;
-      line-height: 1.2 !important;
-    }
-
-    .preview-meta-input,
-    .preview-meta-select,
-    .preview-meta-value {
-      width: 100% !important;
-      min-height: 48px !important;
-      border: 1px solid var(--border) !important;
-      background: #fafafa !important;
-      border-radius: 16px !important;
-      padding: 14px 15px !important;
-      font-family: inherit !important;
-      font-size: 15px !important;
-      font-weight: 400 !important;
-      color: #111 !important;
-      line-height: 1.35 !important;
-      outline: none !important;
-      box-shadow: none !important;
-      transition: border 0.15s, background 0.15s, box-shadow 0.15s !important;
-    }
-
-    .preview-meta-value {
-      display: flex !important;
-      align-items: center !important;
-    }
-
-    .preview-meta-input::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-      color: #7a7f8d !important;
-      opacity: 1 !important;
-      font-weight: 400 !important;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus,
-    .preview-meta-input:focus,
-    .preview-meta-select:focus {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    .preview-meta-select {
-      padding-right: 42px !important;
-      appearance: auto !important;
-      cursor: pointer !important;
-    }
-
-    .preview-meta-input[readonly],
-    .preview-meta-value {
-      cursor: default !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-    }
-
-    /* 必填态仍保持蓝色描边，但交互和普通输入框一致 */
-    input.required-error,
-    textarea.required-error,
-    select.required-error,
-    .preview-meta-input.required-error,
-    .preview-meta-select.required-error {
-      border-color: var(--blue) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-  
-    /* === Final visual correction: centered page + unified form interactions === */
     html {
+      width: 100%;
       min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg);
     }
 
     body {
-      min-height: 100vh !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 44px 0 !important;
-      overflow-y: auto !important;
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 0;
+      display: block;
+      background: var(--bg);
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
+      width: var(--admin-frame-width);
+      height: var(--admin-frame-height);
+      margin: 0 auto;
+      padding: 0;
+      overflow: visible;
     }
 
     .layout {
-      align-items: stretch !important;
-      min-height: auto !important;
-      padding-bottom: 0 !important;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: var(--admin-list-col) var(--admin-preview-col) minmax(560px, 1fr);
+      gap: var(--admin-gap);
+      align-items: stretch;
+      overflow: visible;
+      padding: 0;
+    }
+
+    .column {
+      min-width: 0;
+      height: 100%;
     }
 
     .sticky-column {
-      position: static !important;
-      top: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
+      position: static;
+      top: auto;
+      max-height: none;
+      overflow: visible;
     }
 
     .list-column,
     .preview-column,
     .form-column {
-      align-self: stretch !important;
-      min-height: auto !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+      align-self: stretch;
     }
 
-    .list-column,
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
+    /* 左栏：顶部模式 + 筛选固定，作品列表单独滚动 */
+    .list-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
     }
 
-    .preview-column .action-panel {
-      margin-top: auto !important;
-    }
-
-    /* 顶部作品 / 文章在卡片内部居中 */
     .mode-panel {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      padding-left: 24px !important;
-      padding-right: 24px !important;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-left: 24px;
+      padding-right: 24px;
     }
 
     .mode-tabs {
-      width: auto !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 42px !important;
-      margin: 0 auto !important;
+      width: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 42px;
+      margin: 0 auto;
     }
 
-    /* 后台预览卡片标题改成和前台一致：单行省略 */
-    .site-preview-title {
-      min-height: 30px !important;
-      display: block !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      -webkit-line-clamp: unset !important;
-      -webkit-box-orient: initial !important;
+    .list-column > .panel + .panel {
+      margin-top: 0;
     }
 
-    /* 作品 ID / 年份区域：标题在外，输入框和右侧表单统一 */
+    .list-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 6px 8px 0;
+      margin-top: 18px;
+    }
+
+    /* 分类 Tab：单行右滑，和下方列表数量彻底解耦 */
+    .category-tabs {
+      flex: 0 0 34px;
+      width: 100%;
+      max-width: 100%;
+      min-height: 34px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0 2px 6px 4px;
+      margin: 0 0 10px 0;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .category-tab {
+      flex: 0 0 auto;
+      min-width: 0;
+      width: auto;
+      height: 28px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .category-tab[data-category-filter="All"] {
+      min-width: 44px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .category-tab.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-color: rgba(79, 99, 255, 0.35);
+    }
+
+    .add-card {
+      flex: 0 0 58px;
+      min-height: 58px;
+      height: 58px;
+      border-radius: 16px;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    /* 中栏：固定列高，保存区用 margin-top:auto 贴近底部 */
+    .preview-column,
+    .preview-column.sticky-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+    }
+
+    .preview-column > .panel,
+    .preview-column > .panel + .panel {
+      margin-top: 0;
+      flex: 0 0 auto;
+    }
+
+    .preview-column .action-panel {
+      margin-top: auto;
+      flex: 0 0 auto;
+      min-height: 112px;
+      height: auto;
+      padding: 22px;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-actions {
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .preview-actions-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .preview-actions-row button,
+    #saveBtn,
+    #deleteBtn {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    #saveBtn {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(79, 99, 255, 0.22);
+    }
+
+    #saveBtn:hover {
+      background: #3f53f6;
+    }
+
+    #deleteBtn {
+      background: transparent;
+      color: #e36a6a;
+      box-shadow: none;
+    }
+
+    #deleteBtn:hover {
+      background: transparent;
+      color: var(--red);
+      text-decoration: underline;
+      transform: none;
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    /* 右栏：作为视觉高度基准，内容多时只在右栏内部滚动 */
+    .form-column {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 22px;
+    }
+
+    .form-column .preview-log {
+      margin-bottom: 0;
+    }
+
+    /* 中栏信息输入区：和右侧表单统一 */
     .preview-meta {
-      display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 14px !important;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
     .preview-meta-item,
     .preview-meta-field {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      background: transparent !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      box-shadow: none !important;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
     }
 
     .preview-meta-label,
     .preview-meta-field label {
-      font-size: 13px !important;
-      font-weight: 900 !important;
-      color: #222 !important;
-      text-transform: none !important;
-      letter-spacing: 0 !important;
-      line-height: 1.2 !important;
-      margin: 0 !important;
+      font-size: 13px;
+      font-weight: 900;
+      color: #222;
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
     }
 
     .preview-meta-input,
     .preview-meta-select,
     .preview-meta-value {
-      width: 100% !important;
-      min-height: 48px !important;
-      border: 1px solid var(--border) !important;
-      background: #fafafa !important;
-      border-radius: 16px !important;
-      padding: 14px 15px !important;
-      font-family: inherit !important;
-      font-size: 15px !important;
-      font-weight: 400 !important;
-      color: #111 !important;
-      line-height: 1.35 !important;
-      outline: none !important;
-      box-shadow: none !important;
-      transition: border 0.15s, background 0.15s, box-shadow 0.15s !important;
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      color: #111;
+      line-height: 1.35;
+      outline: none;
+      box-shadow: none;
+      transition: border 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
     .preview-meta-value {
-      display: flex !important;
-      align-items: center !important;
+      display: flex;
+      align-items: center;
     }
 
-    .preview-meta-select {
-      cursor: pointer !important;
-      padding-right: 42px !important;
-      appearance: auto !important;
+    .preview-meta-input:disabled,
+    .preview-meta-input.readonly-muted {
+      background: #f3f4f6;
+      color: #9aa1af;
+      cursor: not-allowed;
+      -webkit-text-fill-color: #9aa1af;
     }
 
     .preview-meta-input::placeholder,
     input::placeholder,
     textarea::placeholder {
-      color: #7a7f8d !important;
-      opacity: 1 !important;
-      font-weight: 400 !important;
+      color: #7a7f8d;
+      opacity: 1;
+      font-weight: 400;
     }
 
     input:focus,
@@ -1838,9 +1574,65 @@
     textarea:focus,
     .preview-meta-input:focus,
     .preview-meta-select:focus {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12);
+    }
+
+    select,
+    .preview-meta-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      padding-right: 56px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.5 5.25L7 8.75L10.5 5.25' stroke='%236f7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      background-size: 14px 14px;
+    }
+
+    select::-ms-expand,
+    .preview-meta-select::-ms-expand {
+      display: none;
+    }
+
+    .site-preview-title {
+      min-height: 58px;
+      display: -webkit-box;
+      white-space: normal;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+
+    /* 文件区域：保留滚动和删除交互 */
+    #coverFileList {
+      height: 126px;
+      max-height: 126px;
+      overflow-y: auto;
+    }
+
+    #galleryFileList {
+      height: 260px;
+      max-height: 260px;
+      overflow-y: auto;
+      align-content: flex-start;
+    }
+
+    .file-list.required-error {
+      border-color: var(--border);
+      background: #fff;
+      box-shadow: none;
+    }
+
+    .file-list.required-error .file-placeholder {
+      color: var(--muted-2);
+      background: transparent;
+      font-weight: 900;
     }
 
     input.required-error,
@@ -1849,770 +1641,517 @@
     input[type="file"].required-error,
     .preview-meta-input.required-error,
     .preview-meta-select.required-error {
-      border-color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.025) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    .file-list.required-error {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    @media (max-height: 820px) {
-      body {
-        align-items: flex-start !important;
-        padding-top: 32px !important;
-        padding-bottom: 32px !important;
-      }
-    }
-
-  
-    /* 文件必填态只标记选择文件框，不标记下方预留区域 */
-    .file-list.required-error {
-      border-color: var(--border) !important;
-      background: #fff !important;
-      box-shadow: none !important;
-    }
-
-    .file-list.required-error .file-placeholder {
-      color: var(--muted-2) !important;
-      background: transparent !important;
-      font-weight: 900 !important;
-    }
-
-    /* 不可编辑信息置灰 */
-    .preview-meta-input:disabled,
-    .preview-meta-input.readonly-muted {
-      background: #f3f4f6 !important;
-      color: #9aa1af !important;
-      cursor: not-allowed !important;
-      -webkit-text-fill-color: #9aa1af !important;
-    }
-
-
-    /* 下拉箭头间距优化：右侧留白更大，不再贴边 */
-    select,
-    .preview-meta-select {
-      appearance: none !important;
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      padding-right: 56px !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.5 5.25L7 8.75L10.5 5.25' stroke='%236f7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 18px center !important;
-      background-size: 14px 14px !important;
-    }
-
-    select::-ms-expand,
-    .preview-meta-select::-ms-expand {
-      display: none;
-    }
-
-
-    /* === Layout fix: 左栏 / 中栏 / 右栏固定高度，内部滚动 === */
-    :root {
-      --admin-layout-height: min(860px, calc(100vh - 56px));
-    }
-
-    html,
-    body {
-      width: 100% !important;
-      min-height: 100vh !important;
-      height: 100vh !important;
-      overflow: hidden !important;
-    }
-
-    body {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 28px 0 !important;
-    }
-
-    .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      height: var(--admin-layout-height) !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-
-    .layout {
-      height: var(--admin-layout-height) !important;
-      min-height: 0 !important;
-      max-height: var(--admin-layout-height) !important;
-      align-items: stretch !important;
-      overflow: visible !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: var(--admin-layout-height) !important;
-      min-height: 0 !important;
-      max-height: var(--admin-layout-height) !important;
-      align-self: stretch !important;
-    }
-
-    .sticky-column {
-      position: static !important;
-      top: auto !important;
-      max-height: none !important;
-    }
-
-    /* 左栏：顶部模式和筛选固定，作品卡片列表自己滚动 */
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: hidden !important;
-    }
-
-    .mode-panel {
-      flex: 0 0 auto !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      overflow: hidden !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .project-list {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      padding-right: 4px !important;
-    }
-
-    /* 中栏：不再被右侧表单撑高，保存卡片跟在信息卡片下面 */
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      padding-right: 2px !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: 0 !important;
-      flex: 0 0 auto !important;
-    }
-
-    /* 右栏：固定高度，表单内容自己滚动 */
-    .form-column {
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      min-height: 0 !important;
-      padding-bottom: 22px !important;
-    }
-
-    .form-column .preview-log {
-      margin-bottom: 0 !important;
+      border-color: var(--blue);
+      background: rgba(79, 99, 255, 0.025);
+      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12);
     }
 
     .project-list::-webkit-scrollbar,
     .preview-column::-webkit-scrollbar,
-    .form-column::-webkit-scrollbar {
+    .form-column::-webkit-scrollbar,
+    #coverFileList::-webkit-scrollbar,
+    #galleryFileList::-webkit-scrollbar {
       width: 6px;
     }
 
     .project-list::-webkit-scrollbar-thumb,
     .preview-column::-webkit-scrollbar-thumb,
-    .form-column::-webkit-scrollbar-thumb {
+    .form-column::-webkit-scrollbar-thumb,
+    #coverFileList::-webkit-scrollbar-thumb,
+    #galleryFileList::-webkit-scrollbar-thumb {
       background: #d6dae2;
       border-radius: 999px;
     }
 
+    /* 小屏幕：取消固定外框，改为自然纵向排列 */
     @media (max-width: 1180px) {
-      html,
-      body {
-        height: auto !important;
-        min-height: 100vh !important;
-        overflow-y: auto !important;
-      }
-
-      body {
-        display: block !important;
-        padding: 24px 0 48px !important;
-      }
-
-      .page,
-      .layout,
-      .list-column,
-      .preview-column,
-      .form-column {
-        height: auto !important;
-        max-height: none !important;
-      }
-
-      .list-column,
-      .preview-column,
-      .form-column {
-        overflow: visible !important;
-      }
-
-      .project-list {
-        max-height: 520px !important;
-        overflow-y: auto !important;
-      }
-    }
-
-
-    /* === Final height correction: 右栏自然撑开，三列按右栏底部对齐 === */
-    html {
-      width: 100% !important;
-      min-height: 100% !important;
-      height: auto !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    body {
-      width: 100% !important;
-      min-height: 100vh !important;
-      height: auto !important;
-      display: block !important;
-      align-items: initial !important;
-      justify-content: initial !important;
-      padding: 44px 0 !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      height: auto !important;
-      min-height: 0 !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-
-    .layout {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-items: stretch !important;
-      overflow: visible !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-self: stretch !important;
-    }
-
-    .sticky-column {
-      position: static !important;
-      top: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    /* 左栏按右栏高度拉齐，只有作品卡片列表滚动 */
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: hidden !important;
-    }
-
-    .mode-panel {
-      flex: 0 0 auto !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      overflow: hidden !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .project-list {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      padding-right: 6px !important;
-    }
-
-    /* 中栏按右栏高度拉齐，保存区域贴到底部 */
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: visible !important;
-      padding-right: 0 !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-      flex: 0 0 auto !important;
-    }
-
-    /* 右栏作为高度基准：完整展示，不在内部滚动 */
-    .form-column {
-      overflow: visible !important;
-      padding-bottom: 22px !important;
-    }
-
-    /* 分类筛选按钮文字居中，尤其是“全部” */
-    .category-tabs {
-      align-items: center !important;
-    }
-
-    .category-tab {
-      min-width: 56px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      line-height: 1 !important;
-    }
-
-    .project-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .project-list::-webkit-scrollbar-thumb {
-      background: #d6dae2;
-      border-radius: 999px;
-    }
-
-    @media (max-width: 1180px) {
-      body {
-        padding: 24px 0 48px !important;
-      }
-
-      .list-column,
-      .preview-column,
-      .form-column {
-        overflow: visible !important;
-      }
-
-      .project-list {
-        max-height: none !important;
-        overflow: visible !important;
-      }
-    }
-
-
-    /* === Final compact height correction: 去掉顶部大空白，中栏按钮不再被硬推到底 === */
-    html {
-      width: 100% !important;
-      min-height: 100% !important;
-      height: auto !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    body {
-      width: 100% !important;
-      min-height: 100vh !important;
-      height: auto !important;
-      display: block !important;
-      align-items: initial !important;
-      justify-content: initial !important;
-      padding: 18px 0 32px !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      height: auto !important;
-      min-height: 0 !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-
-    .layout {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-items: stretch !important;
-      overflow: visible !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-self: stretch !important;
-    }
-
-    .sticky-column {
-      position: static !important;
-      top: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: hidden !important;
-    }
-
-    .mode-panel {
-      flex: 0 0 auto !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      overflow: hidden !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .project-list {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      padding-right: 6px !important;
-    }
-
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: visible !important;
-      padding-right: 0 !important;
-    }
-
-    .preview-column > .panel,
-    .preview-column > .panel + .panel {
-      margin-top: 0 !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: 0 !important;
-      flex: 0 0 auto !important;
-    }
-
-    .form-column {
-      overflow: visible !important;
-      padding-bottom: 22px !important;
-    }
-
-    .category-tabs {
-      align-items: center !important;
-    }
-
-    .category-tab {
-      min-width: 56px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      line-height: 1 !important;
-    }
-
-    .project-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .project-list::-webkit-scrollbar-thumb {
-      background: #d6dae2;
-      border-radius: 999px;
-    }
-
-    @media (max-width: 1180px) {
-      body {
-        padding: 18px 0 40px !important;
-      }
-
-      .list-column,
-      .preview-column,
-      .form-column {
-        overflow: visible !important;
-      }
-
-      .project-list {
-        max-height: none !important;
-        overflow: visible !important;
-      }
-    }
-
-
-    /* === Content frame final: 内容区固定在截图红框范围，三列统一高度 === */
-    :root {
-      --admin-content-height: min(820px, calc(100vh - 48px));
-    }
-
-    html {
-      width: 100% !important;
-      min-height: 100% !important;
-      height: auto !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    body {
-      width: 100% !important;
-      min-height: 100vh !important;
-      height: auto !important;
-      display: block !important;
-      padding: 24px 0 !important;
-      margin: 0 !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-    }
-
-    .page {
-      width: min(1500px, calc(100vw - 36px)) !important;
-      height: var(--admin-content-height) !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-
-    .layout {
-      height: 100% !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-items: stretch !important;
-      overflow: visible !important;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: 100% !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      align-self: stretch !important;
-    }
-
-    .sticky-column {
-      position: static !important;
-      top: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    /* 左栏：外框固定，作品卡片区单独滚动 */
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: hidden !important;
-    }
-
-    .mode-panel {
-      flex: 0 0 auto !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      overflow: hidden !important;
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .project-list {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      padding-right: 6px !important;
-      padding-bottom: 8px !important;
-    }
-
-    /* 中栏：预览 / 信息 / 保存自然排列，保存区域贴近底部但不制造大空白 */
-    .preview-column {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 18px !important;
-      overflow: hidden !important;
-      padding-right: 0 !important;
-    }
-
-    .preview-column > .panel,
-    .preview-column > .panel + .panel {
-      margin-top: 0 !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-      flex: 0 0 auto !important;
-    }
-
-    /* 右栏：作为视觉高度基准，内容完整展示 */
-    .form-column {
-      overflow: visible !important;
-      padding-bottom: 22px !important;
-    }
-
-    /* 分类筛选按钮文字居中，避免“全部”偏左 */
-    .category-tabs {
-      align-items: center !important;
-    }
-
-    .category-tab {
-      min-width: 56px !important;
-      height: 32px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      line-height: 1 !important;
-      padding: 0 12px !important;
-    }
-
-    .project-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .project-list::-webkit-scrollbar-thumb {
-      background: #d6dae2;
-      border-radius: 999px;
-    }
-
-    @media (max-height: 860px) {
       :root {
-        --admin-content-height: calc(100vh - 36px);
+        --admin-frame-width: min(100vw - 32px, 1100px);
+        --admin-frame-height: auto;
       }
 
       body {
-        padding-top: 18px !important;
-        padding-bottom: 18px !important;
+        padding: 20px 0 40px;
+        overflow-y: auto;
       }
-    }
 
-    @media (max-width: 1180px) {
-      .page,
-      .layout,
+      .page {
+        height: auto;
+      }
+
+      .layout {
+        height: auto;
+        grid-template-columns: 320px 1fr;
+      }
+
+      .preview-column {
+        grid-column: 1 / 2;
+      }
+
+      .form-column {
+        grid-column: 2 / 3;
+        grid-row: 1 / span 2;
+      }
+
       .list-column,
       .preview-column,
       .form-column {
-        height: auto !important;
-      }
-
-      .list-column,
-      .preview-column,
-      .form-column {
-        overflow: visible !important;
+        height: auto;
+        overflow: visible;
       }
 
       .project-list {
-        max-height: none !important;
-        overflow: visible !important;
+        max-height: 520px;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-column,
+      .form-column {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .detail-info {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --admin-frame-width: calc(100vw - 24px);
+      }
+
+      .page {
+        width: var(--admin-frame-width);
+      }
+
+      .span-3, .span-4, .span-5, .span-6, .span-12 {
+        grid-column: span 12;
+      }
+
+      .panel {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .modal-card {
+        width: calc(100vw - 20px);
+        border-radius: 24px;
+      }
+
+      .detail-hero {
+        border-radius: 24px 24px 0 0;
+      }
+
+      .detail-body {
+        padding: 22px;
       }
     }
 
 
-    /* === 最终覆盖：分类 Tab 固定高度，不受下方列表数量影响 === */
-    .panel-title,
-    .search,
-    .category-tabs,
-    .add-card {
-      flex-shrink: 0 !important;
-    }
 
-    .category-tabs {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 34px !important;
-      min-height: 34px !important;
-      flex: 0 0 34px !important;
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      gap: 4px !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      padding: 0 8px 6px 0 !important;
-      margin: 0 0 10px 0 !important;
-      scrollbar-width: none !important;
-      -webkit-overflow-scrolling: touch !important;
-    }
 
-    .category-tabs::before {
-      content: "";
-      flex: 0 0 6px !important;
-      width: 6px !important;
-      height: 1px !important;
-    }
-
-    .category-tabs::after {
-      content: "";
-      flex: 0 0 10px !important;
-      width: 10px !important;
-      height: 1px !important;
-    }
-
-    .category-tabs::-webkit-scrollbar {
-      display: none !important;
-      width: 0 !important;
-      height: 0 !important;
-    }
-
-    .category-tab {
-      flex: 0 0 auto !important;
-      flex-shrink: 0 !important;
-      min-width: 0 !important;
-      width: auto !important;
-      height: 28px !important;
-      padding: 0 7px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      border-radius: 999px !important;
-      font-size: 11px !important;
-      font-weight: 950 !important;
-      line-height: 1 !important;
-      letter-spacing: -0.03em !important;
-      white-space: nowrap !important;
-      text-align: center !important;
-    }
-
-    .category-tab[data-category-filter="All"] {
-      min-width: 43px !important;
-      padding-left: 9px !important;
-      padding-right: 9px !important;
-    }
-
-    .category-tab.active {
-      color: var(--blue) !important;
-      background: var(--blue-soft) !important;
-      border-color: rgba(79, 99, 255, 0.35) !important;
-    }
-
-    .add-card {
+    /* === Preview text clamp fix: title/desc use normal two-line end ellipsis === */
+    .site-preview-title {
       min-height: 58px !important;
-      height: 58px !important;
-      flex: 0 0 58px !important;
-      border-radius: 16px !important;
-      font-size: 15px !important;
-      margin-top: 2px !important;
+      display: -webkit-box !important;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      -webkit-line-clamp: 2 !important;
+      line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      word-break: break-word !important;
     }
 
-  </style>
+    .site-preview-desc {
+      min-height: 50px !important;
+      display: -webkit-box !important;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      -webkit-line-clamp: 2 !important;
+      line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      word-break: break-word !important;
+    }
+
+    /* === Translate button layout: placed between Chinese and English fields === */
+    .field.translate-target-field {
+      position: relative;
+    }
+
+    .translate-inline-btn {
+      position: absolute;
+      left: -9px;
+      top: 47px;
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(79, 99, 255, 0.28);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 950;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(79, 99, 255, 0.10);
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .translate-inline-btn:hover {
+      transform: translate(-50%, -50%) translateY(-1px);
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .translate-inline-btn:active {
+      transform: translate(-50%, -50%);
+    }
+
+    .field.translate-target-field textarea + .translate-inline-btn,
+    .field.translate-desc-field .translate-inline-btn {
+      top: 76px;
+    }
+
+    .translate-inline-btn:disabled {
+      transform: translate(-50%, -50%) !important;
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .translate-status {
+      min-height: 18px;
+      margin-top: -2px;
+      color: var(--muted-2);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .translate-status.ok {
+      color: var(--green);
+    }
+
+    .translate-status.err {
+      color: var(--red);
+    }
+
+    .translate-status:empty {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .translate-inline-btn {
+        position: static;
+        width: auto;
+        height: 26px;
+        padding: 0 9px;
+        margin-top: -2px;
+        align-self: flex-start;
+        border-radius: 999px;
+      }
+    }
+
+
+    /* === FRONT DETAIL MODAL ALIGN: 后台详情预览对齐前台作品详情页 === */
+    .modal {
+      background: rgba(0, 0, 0, 0.78);
+      padding: 24px;
+    }
+
+    .modal-card {
+      width: min(1024px, calc(100vw - 48px));
+      max-height: 90vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: 32px;
+      background: #fff;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .modal-close {
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: none;
+      font-size: 26px;
+      line-height: 1;
+      color: #111;
+    }
+
+    .modal-close:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-hero {
+      width: 100%;
+      height: min(68vh, 680px);
+      min-height: 360px;
+      max-height: 68vh;
+      aspect-ratio: auto;
+      border-radius: 32px 32px 0 0;
+      background: #e5e7eb;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #e5e7eb;
+      cursor: default;
+    }
+
+    .detail-hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34%;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.18), transparent);
+    }
+
+    .detail-slide-count {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 12;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .detail-dots {
+      left: 50%;
+      bottom: 20px;
+      z-index: 12;
+      gap: 8px;
+      padding: 0;
+      background: transparent;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    .detail-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transition: width 0.16s ease, background 0.16s ease;
+    }
+
+    .detail-dot:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .detail-dot.active {
+      width: 32px;
+      background: #fff;
+    }
+
+    .detail-nav {
+      position: absolute;
+      top: 0;
+      z-index: 11;
+      width: 12.5%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+      background: transparent;
+      color: #fff;
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.22s ease, background 0.22s ease;
+    }
+
+    .detail-nav.prev {
+      left: 0;
+    }
+
+    .detail-nav.next {
+      right: 0;
+    }
+
+    .detail-hero:hover .detail-nav {
+      opacity: 1;
+    }
+
+    .detail-nav.prev:hover {
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.38), transparent);
+    }
+
+    .detail-nav.next:hover {
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.38), transparent);
+    }
+
+    .detail-body {
+      padding: 48px;
+    }
+
+    .detail-top-meta {
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-top-meta .pill:first-child {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .detail-top-meta .pill:not(:first-child) {
+      border: 0;
+      background: transparent;
+      color: #6b7280;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      padding: 0;
+    }
+
+    .detail-title {
+      font-size: clamp(42px, 5vw, 64px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .detail-desc {
+      color: #6b7280;
+      font-size: clamp(24px, 2.5vw, 32px);
+      line-height: 1.35;
+      font-weight: 650;
+      max-width: 760px;
+    }
+
+    .detail-divider {
+      margin: 36px 0;
+    }
+
+    .detail-info {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 80px;
+    }
+
+    .detail-info-title {
+      color: #9ca3af;
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-info-main {
+      font-size: 18px;
+      font-weight: 900;
+      color: #111;
+    }
+
+    .detail-info-sub {
+      color: #6b7280;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 720px) {
+      .modal {
+        padding: 10px;
+      }
+
+      .modal-card {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        border-radius: 24px;
+      }
+
+      .detail-hero {
+        height: 52vh;
+        min-height: 280px;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .detail-body {
+        padding: 28px 22px 34px;
+      }
+
+      .detail-info {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+  /* === 最终修复：中栏预览标题和描述两行省略 === */
+#previewTitle.site-preview-title {
+  display: -webkit-box !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  word-break: break-all !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+}
+
+#previewDesc.site-preview-desc {
+  display: -webkit-box !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  word-break: break-all !important;
+  min-height: 50px !important;
+  max-height: 50px !important;
+}</style>
 </head>
 <body>
   <main class="page">
@@ -2717,9 +2256,11 @@
               <input id="titleZh" name="titleZh" autocomplete="off" placeholder="例如：助眠音箱产品视觉" />
             </div>
 
-            <div class="field span-6">
+            <div class="field span-6 translate-target-field">
               <label for="titleEn">英文标题</label>
               <input id="titleEn" name="titleEn" autocomplete="off" placeholder="例如：Sleep Speaker Product Visuals" />
+              <button id="translateTitleBtn" class="translate-inline-btn" type="button" title="将中文标题生成英文">译</button>
+              <div id="titleTranslateStatus" class="translate-status"></div>
             </div>
 
             <div class="field span-6">
@@ -2727,9 +2268,11 @@
               <textarea id="descriptionZh" name="descriptionZh" placeholder="用一句话说明这个项目的视觉方向、卖点或产出。"></textarea>
             </div>
 
-            <div class="field span-6">
+            <div class="field span-6 translate-target-field translate-desc-field">
               <label for="descriptionEn">英文描述</label>
               <textarea id="descriptionEn" name="descriptionEn" placeholder="English description for the project."></textarea>
+              <button id="translateDescBtn" class="translate-inline-btn" type="button" title="将中文描述生成英文">译</button>
+              <div id="descTranslateStatus" class="translate-status"></div>
             </div>
 
             <div class="field span-6">
@@ -2837,8 +2380,12 @@
       order: document.getElementById('order'),
       titleZh: document.getElementById('titleZh'),
       titleEn: document.getElementById('titleEn'),
+      translateTitleBtn: document.getElementById('translateTitleBtn'),
+      titleTranslateStatus: document.getElementById('titleTranslateStatus'),
       descriptionZh: document.getElementById('descriptionZh'),
       descriptionEn: document.getElementById('descriptionEn'),
+      translateDescBtn: document.getElementById('translateDescBtn'),
+      descTranslateStatus: document.getElementById('descTranslateStatus'),
       tools: document.getElementById('tools'),
       cover: document.getElementById('cover'),
       gallery: document.getElementById('gallery'),
@@ -2952,6 +2499,35 @@
         .replace(/^-|-$/g, '');
     }
 
+    function getCurrentYear() {
+      return String(new Date().getFullYear());
+    }
+
+    function getAvailableYears(selectedYear) {
+      const yearSet = new Set([
+        getCurrentYear(),
+        ...YEARS,
+        String(selectedYear || '').trim()
+      ].filter(Boolean));
+
+      return Array.from(yearSet).sort((a, b) => Number(a) - Number(b));
+    }
+
+    function generateNextProjectId() {
+      const usedIds = new Set(
+        state.projects
+          .map((item) => String(item.id || '').trim())
+          .filter(Boolean)
+      );
+
+      let nextNumber = 1;
+      while (usedIds.has(String(nextNumber))) {
+        nextNumber += 1;
+      }
+
+      return String(nextNumber);
+    }
+
     function getFormSnapshot() {
       const lang = state.previewLang;
       const title = lang === 'zh'
@@ -2997,23 +2573,13 @@
           data-category-filter="${cat}"
         >${escapeHtml(CATEGORY_LABELS_ZH[cat] || cat)}</button>
       `).join('');
-
-      stabilizeCategoryTabs();
-    }
-
-    function stabilizeCategoryTabs() {
-      if (!el.categoryTabs) return;
-      if (state.categoryFilter === 'All') {
-        requestAnimationFrame(() => {
-          el.categoryTabs.scrollLeft = 0;
-        });
-      }
     }
 
     function renderPreviewMeta(data) {
       const galleryCount = getPreviewGallerySrcs().length;
-      const yearOptions = YEARS.map(year => `
-        <option value="${year}"${String(data.year || '2026') === year ? ' selected' : ''}>${year}</option>
+      const selectedYear = String(data.year || getCurrentYear());
+      const yearOptions = getAvailableYears(selectedYear).map(year => `
+        <option value="${year}"${selectedYear === year ? ' selected' : ''}>${year}</option>
       `).join('');
 
       el.previewMeta.innerHTML = `
@@ -3089,11 +2655,24 @@
     }
 
     function getDetailImages() {
-      const gallery = getPreviewGallerySrcs();
       const cover = getPreviewCoverSrc();
-      if (gallery.length > 0) return gallery;
-      if (cover) return [cover];
-      return [];
+      const gallery = getPreviewGallerySrcs();
+      const images = [];
+
+      if (cover) images.push(cover);
+
+      gallery.forEach((src) => {
+        if (src && !images.includes(src)) images.push(src);
+      });
+
+      return images;
+    }
+
+    function goDetailImage(step) {
+      const images = getDetailImages();
+      if (!images.length) return;
+      state.detailIndex = (state.detailIndex + step + images.length) % images.length;
+      renderDetailPreview(false);
     }
 
     function renderDetailPreview(openModal) {
@@ -3101,18 +2680,26 @@
       const images = getDetailImages();
       const tags = data.tools.length > 0 ? data.tools : [];
       if (state.detailIndex >= images.length) state.detailIndex = 0;
+      if (state.detailIndex < 0) state.detailIndex = 0;
 
       if (images.length > 0) {
         const currentImage = images[state.detailIndex] || images[0];
+        const controls = images.length > 1
+          ? '<button class="detail-nav prev" data-detail-nav="-1" type="button" aria-label="上一张">‹</button>' +
+            '<button class="detail-nav next" data-detail-nav="1" type="button" aria-label="下一张">›</button>'
+          : '';
         const dots = images.length > 1
           ? '<div class="detail-dots">' + images.map((_, index) => (
-              '<button class="detail-dot' + (index === state.detailIndex ? ' active' : '') + '" data-dot-index="' + index + '" type="button"></button>'
+              '<button class="detail-dot' + (index === state.detailIndex ? ' active' : '') + '" data-dot-index="' + index + '" type="button" aria-label="切换到第 ' + (index + 1) + ' 张"></button>'
             )).join('') + '</div>'
           : '';
+        const count = images.length > 1
+          ? '<div class="detail-slide-count">' + (state.detailIndex + 1) + ' / ' + images.length + '</div>'
+          : '';
 
-        el.detailHero.innerHTML = '<img src="' + currentImage + '" alt="详情封面">' + dots;
+        el.detailHero.innerHTML = '<img src="' + currentImage + '" alt="详情封面">' + controls + dots + count;
       } else {
-        el.detailHero.textContent = state.previewLang === 'zh' ? '详情封面预览' : 'Project Detail Preview';
+        el.detailHero.innerHTML = '<div class="detail-empty">' + (state.previewLang === 'zh' ? '详情封面预览' : 'Project Detail Preview') + '</div>';
       }
 
       el.detailTopMeta.innerHTML = [
@@ -3229,8 +2816,6 @@
     }
 
     function renderProjectList() {
-      stabilizeCategoryTabs();
-
       const keyword = el.searchInput.value.trim().toLowerCase();
 
       const filtered = state.projects
@@ -3329,7 +2914,7 @@
         renderPreview();
 
         setProjectId(project.id || '');
-        setProjectYear(project.year || '2026');
+        setProjectYear(project.year || getCurrentYear());
       } else {
         state.editingId = '';
         state.currentCover = '';
@@ -3348,11 +2933,14 @@
         el.editingBadge.textContent = '未选择作品';
         el.deleteBtn.disabled = true;
 
+        const autoProjectId = generateNextProjectId();
+        const autoYear = getCurrentYear();
+
         renderFileLists();
         renderPreview();
 
-        setProjectId('');
-        setProjectYear('2026');
+        setProjectId(autoProjectId);
+        setProjectYear(autoYear);
       }
 
       renderProjectList();
@@ -3538,16 +3126,101 @@
         .replace(/^-|-$/g, '');
     }
 
+
+    function normalizeEnglishPlaceholder(text) {
+      return String(text || '').trim();
+    }
+
+    function setTranslateStatus(statusEl, message, type = '') {
+      if (!statusEl) return;
+      statusEl.textContent = message || '';
+      statusEl.className = 'translate-status' + (type ? ' ' + type : '');
+    }
+
+    function clearTranslateStatusForInput(input) {
+      if (input === el.titleZh || input === el.titleEn) setTranslateStatus(el.titleTranslateStatus, '');
+      if (input === el.descriptionZh || input === el.descriptionEn) setTranslateStatus(el.descTranslateStatus, '');
+    }
+
+    async function translateField({ sourceInput, targetInput, button, field, emptyMessage, statusEl }) {
+      const source = normalizeEnglishPlaceholder(sourceInput.value);
+      if (!source) {
+        markFieldError(sourceInput);
+        setTranslateStatus(statusEl, emptyMessage, 'err');
+        sourceInput.focus();
+        return;
+      }
+
+      try {
+        clearFieldError(sourceInput);
+        setTranslateStatus(statusEl, field === 'title' ? '正在生成英文标题...' : '正在生成英文描述...');
+        button.disabled = true;
+        button.textContent = '…';
+
+        const res = await fetch('/api/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: source,
+            field,
+            target: 'en'
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.message || '翻译失败');
+        }
+
+        targetInput.value = normalizeEnglishPlaceholder(data.text);
+        if (!state.editingId) state.hasDraftCard = true;
+        clearFieldError(targetInput);
+        renderPreview();
+        renderProjectList();
+        setTranslateStatus(statusEl, field === 'title' ? '英文标题已生成' : '英文描述已生成', 'ok');
+        targetInput.focus();
+      } catch (error) {
+        setTranslateStatus(statusEl, error.message || '翻译失败，请检查后台服务和 API Key。', 'err');
+      } finally {
+        button.disabled = false;
+        button.textContent = '译';
+      }
+    }
+
+    el.translateTitleBtn.addEventListener('click', () => {
+      translateField({
+        sourceInput: el.titleZh,
+        targetInput: el.titleEn,
+        button: el.translateTitleBtn,
+        field: 'title',
+        emptyMessage: '请先填写中文标题',
+        statusEl: el.titleTranslateStatus
+      });
+    });
+
+    el.translateDescBtn.addEventListener('click', () => {
+      translateField({
+        sourceInput: el.descriptionZh,
+        targetInput: el.descriptionEn,
+        button: el.translateDescBtn,
+        field: 'description',
+        emptyMessage: '请先填写中文描述',
+        statusEl: el.descTranslateStatus
+      });
+    });
+
     [el.category, el.order, el.titleZh, el.titleEn, el.descriptionZh, el.descriptionEn, el.tools]
       .forEach(input => {
         input.addEventListener('input', () => {
           clearFieldError(input);
+          clearTranslateStatusForInput(input);
           if (!state.editingId) state.hasDraftCard = true;
           renderPreview();
           renderProjectList();
         });
         input.addEventListener('change', () => {
           clearFieldError(input);
+          clearTranslateStatusForInput(input);
           if (!state.editingId) state.hasDraftCard = true;
           renderPreview();
           renderProjectList();
@@ -3581,10 +3254,35 @@
     });
 
     el.detailHero.addEventListener('click', (event) => {
+      const nav = event.target.closest('[data-detail-nav]');
+      if (nav) {
+        event.stopPropagation();
+        goDetailImage(Number(nav.getAttribute('data-detail-nav')) || 0);
+        return;
+      }
+
       const dot = event.target.closest('[data-dot-index]');
       if (!dot) return;
       state.detailIndex = Number(dot.getAttribute('data-dot-index')) || 0;
       renderDetailPreview(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!el.detailModal.classList.contains('open')) return;
+
+      if (event.key === 'Escape') {
+        el.detailModal.classList.remove('open');
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        goDetailImage(-1);
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        goDetailImage(1);
+      }
     });
 
     el.cover.addEventListener('change', () => {
@@ -3672,6 +3370,43 @@
       renderFileLists();
       renderPreview();
       renderProjectList();
+    });
+
+    function updateFloatingChipPreview(chip) {
+      const preview = chip && chip.querySelector ? chip.querySelector('.chip-preview') : null;
+      if (!preview) return;
+
+      const rect = chip.getBoundingClientRect();
+      const previewWidth = 168;
+      const previewHeight = 126;
+      const margin = 12;
+
+      let left = rect.left;
+      if (left + previewWidth > window.innerWidth - margin) {
+        left = window.innerWidth - previewWidth - margin;
+      }
+      if (left < margin) left = margin;
+
+      let top = rect.top - previewHeight - 8;
+      if (top < margin) top = rect.bottom + 8;
+      if (top + previewHeight > window.innerHeight - margin) {
+        top = window.innerHeight - previewHeight - margin;
+      }
+
+      preview.style.left = left + 'px';
+      preview.style.top = top + 'px';
+    }
+
+    document.addEventListener('mouseover', (event) => {
+      const chip = event.target.closest('.file-chip');
+      if (!chip) return;
+      updateFloatingChipPreview(chip);
+    });
+
+    document.addEventListener('mousemove', (event) => {
+      const chip = event.target.closest('.file-chip');
+      if (!chip) return;
+      updateFloatingChipPreview(chip);
     });
 
     el.searchInput.addEventListener('input', renderProjectList);
