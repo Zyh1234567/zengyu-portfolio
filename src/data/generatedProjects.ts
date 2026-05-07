@@ -26,5 +26,27 @@ export const GENERATED_PROJECTS = [
       zh: `好品质大家看得见的啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊1111111111111111111111111111111111111111111111111啊啊啊啊啊啊啊啊啊啊啊1111111`,
       en: `Good quality`,
     },
+  },
+  {
+    id: `3`,
+    order: 3,
+    category: `DEV`,
+    title: {
+      zh: `12222333`,
+      en: `444444111`,
+    },
+    cover: `/images/projects/3/cover.png`,
+    gallery:     [
+          "/images/projects/3/01.png",
+          "/images/projects/3/02.png",
+          "/images/projects/3/03.png",
+          "/images/projects/3/04.png"
+    ],
+    tools:     [],
+    year: `2026`,
+    description: {
+      zh: `1111122233`,
+      en: `122223334`,
+    },
   }
 ];

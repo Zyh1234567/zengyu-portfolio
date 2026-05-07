@@ -10,8 +10,6 @@ import {
   Terminal,
   MessageCircle,
   IdCard,
-  Github,
-  ExternalLink,
   ChevronLeft,
   ChevronRight,
   FileText,
@@ -401,15 +399,24 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                 </div>
 
                 {/* Card Content */}
-                <div className="flex justify-between items-start border-b-2 border-gray-100 dark:border-gray-800 pb-6 group-hover:border-black dark:group-hover:border-white transition-colors duration-300 mt-auto">
-                  <div className="pr-4 md:pr-8">
+                <div className="flex justify-between items-start border-b-2 border-gray-100 dark:border-gray-800 pb-6 group-hover:border-black dark:group-hover:border-white transition-colors duration-300 min-h-[120px] md:min-h-[132px]">
+                  <div className="pr-4 md:pr-8 min-w-0 flex-1">
                     <h3
-                      className="text-xl md:text-2xl font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors"
+                      className="text-xl md:text-2xl font-black text-black dark:text-white mb-2 md:mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 leading-tight transition-colors line-clamp-1 min-h-[28px] md:min-h-[32px]"
                     >
                       {project.title}
                     </h3>
 
-                    <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed font-medium transition-colors">
+                    <p
+                      className="text-base md:text-lg text-gray-500 dark:text-gray-400 font-medium transition-colors overflow-hidden"
+                      style={{
+                        display: '-webkit-box',
+                        WebkitBoxOrient: 'vertical',
+                        WebkitLineClamp: 2,
+                        lineHeight: '26px',
+                        height: '52px'
+                      }}
+                    >
                       {project.description}
                     </p>
                   </div>
@@ -420,9 +427,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                 </div>
 
                 {/* Tags */}
-                {(project.tags && project.tags.length > 0) && (
-                  <div className="mt-4 flex flex-wrap gap-2 md:gap-3">
-                    {project.tags.map((tag) => (
+                <div className="mt-4 min-h-[30px] flex flex-wrap gap-2 md:gap-3">
+                  {(project.tags && project.tags.length > 0) &&
+                    project.tags.map((tag) => (
                       <span
                         key={tag}
                         className="text-[10px] md:text-xs font-bold font-mono text-gray-400 dark:text-gray-500 uppercase tracking-wider border border-gray-200 dark:border-gray-800 px-2 py-1 rounded-md"
@@ -430,8 +437,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                         #{tag}
                       </span>
                     ))}
-                  </div>
-                )}
+                </div>
               </>
             )}
           </div>
@@ -690,150 +696,54 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                       </div>
 
                       {/* Detail Content */}
-                      <div className="p-6 md:p-12">
-                        <div className="mb-8 md:mb-12">
-                          <div className="flex items-center gap-3 mb-4">
-                            <span className="px-4 py-1.5 bg-black dark:bg-white text-white dark:text-black text-sm font-bold uppercase rounded-md">
-                              {getPortfolioCategoryLabel(language, displayProject.category)}
-                            </span>
+                      <div className="p-6 md:p-10">
+                        <div className="space-y-7 md:space-y-8">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-3 mb-5">
+                              <span className="px-4 py-1.5 bg-black dark:bg-white text-white dark:text-black text-sm font-bold uppercase rounded-md shrink-0">
+                                {getPortfolioCategoryLabel(language, displayProject.category)}
+                              </span>
 
-                            <span className="text-gray-500 font-mono text-sm uppercase font-bold tracking-widest">
-                              {displayProject.subtitle}
-                            </span>
+                              <span className="text-gray-500 font-mono text-sm uppercase font-bold tracking-widest shrink-0">
+                                {displayProject.subtitle}
+                              </span>
+                            </div>
+
+                            <h2
+                              className="text-4xl md:text-6xl font-black text-black dark:text-white mb-5 leading-tight whitespace-nowrap overflow-hidden text-ellipsis"
+                              title={displayProject.title}
+                            >
+                              {displayProject.title}
+                            </h2>
+
+                            <p
+                              className="text-xl md:text-2xl font-medium text-gray-600 dark:text-gray-300 overflow-hidden"
+                              style={{
+                                display: '-webkit-box',
+                                WebkitBoxOrient: 'vertical',
+                                WebkitLineClamp: 2,
+                                lineHeight: '1.45'
+                              }}
+                            >
+                              {displayProject.description}
+                            </p>
                           </div>
 
-                          <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-6 leading-tight">
-                            {displayProject.title}
-                          </h2>
-
-                          <p className="text-2xl md:text-3xl font-medium text-gray-600 dark:text-gray-300 max-w-3xl leading-relaxed">
-                            {displayProject.description}
-                          </p>
-                        </div>
-
-                        <div className="w-full h-[1px] bg-gray-200 dark:bg-gray-700 mb-8 md:mb-12"></div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
                           {displayProject.concept && (
-                            <div className="space-y-8">
-                              <h3 className="text-2xl font-black uppercase tracking-wide text-black dark:text-white border-l-4 border-black dark:border-white pl-6">
-                                {language === 'zh' ? '设计意图 / 创意陈述' : 'Concept / Statement'}
-                              </h3>
+                            <>
+                              <div className="w-full h-[1px] bg-gray-200 dark:bg-gray-700"></div>
 
-                              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-300">
-                                {displayProject.concept}
-                              </p>
-                            </div>
-                          )}
+                              <div className="space-y-5">
+                                <h3 className="text-xl md:text-2xl font-black uppercase tracking-wide text-black dark:text-white border-l-4 border-black dark:border-white pl-6">
+                                  {language === 'zh' ? '设计说明' : 'Design Notes'}
+                                </h3>
 
-                          <div className="space-y-10">
-                            {displayProject.awards && displayProject.awards.length > 0 && (
-                              <div className="space-y-4">
-                                <h4 className="text-base font-bold uppercase text-gray-400 dark:text-gray-500 tracking-wider">
-                                  {language === 'zh' ? '获奖情况' : 'Awards & Recognition'}
-                                </h4>
-
-                                <ul className="space-y-3">
-                                  {displayProject.awards.map((award, i) => {
-                                    const isNone =
-                                      award === '暂无获奖' || award === '无' || award === 'None';
-
-                                    return (
-                                      <li
-                                        key={i}
-                                        className={`flex items-baseline font-bold text-xl ${
-                                          isNone
-                                            ? 'text-gray-400 dark:text-gray-500'
-                                            : 'text-black dark:text-white'
-                                        }`}
-                                      >
-                                        <span
-                                          className={`mr-3 text-lg flex-shrink-0 ${
-                                            isNone
-                                              ? 'text-gray-300 dark:text-gray-600'
-                                              : 'text-yellow-500'
-                                          }`}
-                                        >
-                                          ★
-                                        </span>
-                                        <span>{award}</span>
-                                      </li>
-                                    );
-                                  })}
-                                </ul>
-                              </div>
-                            )}
-
-                            <div className="flex flex-col md:flex-row gap-8 items-start">
-                              <div className="space-y-4 flex-1 min-w-[200px]">
-                                <h4 className="text-base font-bold uppercase text-gray-400 dark:text-gray-500 tracking-wider">
-                                  {language === 'zh' ? '分工与职责' : 'Role & Responsibility'}
-                                </h4>
-
-                                <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
-                                  <span className="font-bold text-black dark:text-white block mb-1 text-lg">
-                                    {displayProject.role}
-                                  </span>
-                                  {displayProject.roleDetail}
+                                <p className="text-lg md:text-xl leading-relaxed text-gray-600 dark:text-gray-300 max-w-5xl">
+                                  {displayProject.concept}
                                 </p>
                               </div>
-
-                              <div className="space-y-4 flex-1 min-w-[200px]">
-                                <h4 className="text-base font-bold uppercase text-gray-400 dark:text-gray-500 tracking-wider">
-                                  Tags
-                                </h4>
-
-                                <div className="flex flex-wrap gap-2">
-                                  {displayProject.tags.map((tag) => (
-                                    <span
-                                      key={tag}
-                                      className="text-xs font-bold font-mono text-gray-500 border border-gray-300 dark:border-gray-700 px-3 py-1.5 rounded-lg"
-                                    >
-                                      {tag}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-
-                              {(displayProject.githubUrl || displayProject.websiteUrl) && (
-                                <div className="space-y-4 flex-1 min-w-[200px]">
-                                  <h4 className="text-base font-bold uppercase text-gray-400 dark:text-gray-500 tracking-wider">
-                                    {language === 'zh' ? '相关链接' : 'Links'}
-                                  </h4>
-
-                                  <div className="flex flex-wrap gap-4">
-                                    {displayProject.githubUrl && (
-                                      <a
-                                        href={displayProject.githubUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="flex items-center gap-2 text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-                                      >
-                                        <Github size={18} />
-                                        <span className="font-bold underline decoration-2 underline-offset-4 text-sm">
-                                          GitHub
-                                        </span>
-                                      </a>
-                                    )}
-
-                                    {displayProject.websiteUrl && (
-                                      <a
-                                        href={displayProject.websiteUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="flex items-center gap-2 text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-                                      >
-                                        <ExternalLink size={18} />
-                                        <span className="font-bold underline decoration-2 underline-offset-4 text-sm">
-                                          Demo
-                                        </span>
-                                      </a>
-                                    )}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          </div>
+                            </>
+                          )}
                         </div>
                       </div>
                     </>

@@ -7,320 +7,391 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f5f3;
+      --bg: #f5f7fb;
       --card: #ffffff;
-      --text: #111111;
-      --muted: #7a7f8d;
-      --muted-2: #9aa1af;
-      --border: #e7e7e7;
-      --soft: #f6f6f6;
-      --black: #111111;
-      --blue: #4f63ff;
-      --blue-soft: #eef1ff;
+      --card-soft: #fbfcff;
+      --text: #121829;
+      --text-soft: #4b5875;
+      --muted: #7d88a2;
+      --muted-soft: #a7b0c4;
+      --border: #e4e9f3;
+      --border-strong: #d4dced;
+      --blue: #1765ff;
+      --blue-hover: #0f56e8;
+      --blue-soft: #edf4ff;
+      --red: #ef5b65;
+      --red-soft: #fff2f3;
       --green: #16a34a;
-      --green-soft: #eaf8ef;
-      --green-border: #bfe8cc;
-      --red: #d93025;
+      --green-soft: #ecfdf3;
+      --green-border: #bfebcf;
+      --shadow: 0 18px 60px rgba(37, 51, 88, 0.08);
+      --shadow-soft: 0 10px 34px rgba(37, 51, 88, 0.06);
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --radius-2xl: 28px;
+      --page-width: min(1980px, calc(100vw - 22px));
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
+    html,
     body {
+      width: 100%;
+      min-height: 100%;
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 22px 0 34px;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
     }
 
     .page {
-      width: min(1500px, calc(100vw - 36px));
+      width: var(--page-width);
       margin: 0 auto;
-      padding: 24px 0 72px;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 320px 390px minmax(560px, 1fr);
-      gap: 22px;
+      grid-template-columns: minmax(430px, 0.78fr) minmax(500px, 0.82fr) minmax(680px, 1.15fr);
+      gap: 16px;
       align-items: stretch;
-      min-height: calc(100vh - 48px);
-      padding-bottom: 0;
+      min-height: calc(100vh - 56px);
     }
 
-    .column { min-width: 0; }
-
-    .sticky-column {
-      position: sticky;
-      top: 24px;
-      max-height: calc(100vh - 48px);
-      overflow: auto;
-    }
-
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      min-height: calc(100vh - 48px) !important;
-      align-self: stretch !important;
-    }
-
-    .list-column {
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    .list-panel {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-    }
-
-    .preview-column.sticky-column {
-      display: flex !important;
-      flex-direction: column !important;
-      height: auto !important;
-      min-height: calc(100vh - 48px) !important;
-      max-height: none !important;
-      overflow: visible !important;
-      padding-bottom: 0 !important;
-      align-self: stretch !important;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto !important;
-    }
-
-    .form-column {
-      min-height: calc(100vh - 48px) !important;
-    }
-
-    .preview-column.sticky-column {
-      max-height: none;
-      overflow: visible;
-      padding-bottom: 0;
+    .column {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      min-height: 0;
-      align-self: stretch;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto;
+      gap: 16px;
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.045);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
     }
 
-    .panel + .panel { margin-top: 18px; }
-
-    .list-column > .panel + .panel {
-      margin-top: 0;
-    }
-
-    .mode-panel {
-      padding: 18px 24px 14px;
-      position: relative;
-      z-index: 2;
-      flex: 0 0 auto;
-    }
-
-    .list-column {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .mode-tabs {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: none;
-    }
-
-    .list-panel {
-      min-height: calc(100vh - 132px);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mode-tab {
-      position: relative;
-      border: 0;
-      background: transparent;
-      color: #a7adba;
-      font-size: 20px;
-      font-weight: 950;
-      padding: 0 2px 9px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .mode-tab.active {
-      color: #111;
-    }
-
-    .mode-tab.active::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 30px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--blue);
-      transform: translateX(-50%);
-    }
-
-    .mode-tab.disabled {
-      cursor: not-allowed;
-      opacity: 0.55;
+    .panel-pad {
+      padding: 26px 28px;
     }
 
     .panel-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    h2 {
+    h2,
+    h3 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 950;
+      color: var(--text);
       letter-spacing: -0.03em;
     }
 
-    .count {
+    h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 850;
+    }
+
+    .count,
+    .hint,
+    .status,
+    .translate-status {
       color: var(--muted);
       font-size: 13px;
-      font-weight: 850;
-      white-space: nowrap;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .status {
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .status:empty,
+    .translate-status:empty {
+      display: none;
+    }
+
+    .status.ok,
+    .translate-status.ok {
+      color: var(--green);
+    }
+
+    .status.err,
+    .translate-status.err {
+      color: var(--red);
+    }
+
+    .mode-panel {
+      padding: 0 26px;
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 70px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .mode-tab,
+    .preview-lang-btn {
+      position: relative;
+      padding: 0 2px 12px;
+      background: transparent;
+      color: #7e8aa7;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mode-tab {
+      font-size: 22px;
+    }
+
+    .mode-tab.active,
+    .preview-lang-btn.active {
+      color: var(--text);
+    }
+
+    .mode-tab.active::after,
+    .preview-lang-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      height: 5px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    .mode-tab.active::after {
+      width: 106px;
+    }
+
+    .preview-lang-btn.active::after {
+      width: 18px;
+      height: 4px;
+    }
+
+    .mode-tab.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .list-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap::after {
+      content: "⌕";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #61708f;
+      font-size: 28px;
+      line-height: 1;
+      pointer-events: none;
     }
 
     .search {
       width: 100%;
-      border: 1px solid var(--border);
-      background: #fafafa;
-      border-radius: 14px;
-      padding: 12px 13px;
-      font: inherit;
-      font-size: 14px;
+      min-height: 56px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 54px 0 18px;
+      font-size: 16px;
+      font-weight: 650;
       outline: none;
-      margin-bottom: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa5bb;
+      opacity: 1;
+    }
+
+    .search:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(23, 101, 255, 0.12);
+      background: #fff;
     }
 
     .category-tabs {
       display: flex;
-      gap: 8px;
+      flex-wrap: nowrap;
+      gap: 10px;
+      width: 100%;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .category-tab {
       flex: 0 0 auto;
+      height: 44px;
+      min-width: 74px;
+      padding: 0 18px;
       border: 1px solid var(--border);
-      background: #fff;
-      color: #9aa1af;
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 950;
-      cursor: pointer;
+      background: #fff;
+      color: #5d6881;
+      font-size: 14px;
+      font-weight: 800;
       white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
 
     .category-tab.active {
+      border-color: #d4e4ff;
       background: var(--blue-soft);
-      border-color: rgba(79, 99, 255, 0.35);
       color: var(--blue);
-      box-shadow: inset 0 0 0 1px rgba(79, 99, 255, 0.08);
     }
 
     .add-card {
       width: 100%;
-      min-height: 76px;
-      border: 2px dashed #d6dae2;
-      border-radius: 18px;
-      background: #fbfbfb;
-      color: #707786;
-      font-size: 16px;
-      font-weight: 950;
+      min-height: 84px;
+      margin-bottom: 26px;
+      border: 2px dashed #cfd8ea;
+      border-radius: 14px;
+      background: #fbfdff;
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 850;
       cursor: pointer;
-      margin-bottom: 0;
-      position: relative;
-      z-index: 1;
-      flex: 0 0 auto;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
     }
 
     .add-card:hover {
-      border-color: #111;
-      color: #111;
-      background: #fff;
-    }
-
-    .project-list {
-      overflow: auto;
-      padding: 18px 4px 0 0;
-      margin-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-      min-height: 320px;
-    }
-
-    .project-card {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 18px;
-      padding: 10px;
-      cursor: pointer;
-      transition: border 0.15s, transform 0.15s, background 0.15s;
-    }
-
-    .project-card:hover {
-      border-color: #111;
+      border-color: var(--blue);
+      background: var(--blue-soft);
       transform: translateY(-1px);
     }
 
+    .project-list {
+      flex: 1 1 auto;
+      min-height: 280px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 0 10px 10px 2px;
+      border-top: 0;
+    }
+
+    .project-list::-webkit-scrollbar,
+    .preview-column::-webkit-scrollbar,
+    .form-column::-webkit-scrollbar,
+    .file-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .project-list::-webkit-scrollbar-thumb,
+    .preview-column::-webkit-scrollbar-thumb,
+    .form-column::-webkit-scrollbar-thumb,
+    .file-list::-webkit-scrollbar-thumb {
+      background: #ced7e9;
+      border-radius: 999px;
+    }
+
+    .project-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr) 44px;
+      gap: 16px;
+      min-height: 150px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .project-card:hover,
     .project-card.active {
-      border-color: #111;
-      background: #f8f8f8;
+      border-color: var(--blue);
+      box-shadow: 0 10px 30px rgba(23, 101, 255, 0.12);
+      transform: translateY(-1px);
     }
 
     .project-card.draft {
       border-style: dashed;
-      border-color: var(--blue);
-      background: var(--blue-soft);
+      background: #fbfdff;
     }
 
     .thumb {
-      width: 72px;
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      background: var(--soft);
+      width: 126px;
+      height: 96px;
+      border-radius: 8px;
+      background: #eef2f8;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #bbb;
-      font-size: 12px;
-      font-weight: 900;
+      color: #8c98ad;
+      font-weight: 850;
+      font-size: 13px;
+      align-self: start;
     }
 
     .thumb img {
@@ -330,127 +401,136 @@
       display: block;
     }
 
-    .project-main { min-width: 0; }
+    .project-main {
+      min-width: 0;
+      align-self: center;
+    }
 
     .project-title {
-      font-size: 14px;
-      font-weight: 950;
-      line-height: 1.25;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 900;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .project-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .meta-pill, .pill {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 8px;
-      background: #fff;
-      font-size: 12px;
-      font-weight: 850;
-    }
-
-    .card-buttons {
-      display: flex;
       gap: 8px;
-      margin-top: 9px;
     }
 
-    .mini {
-      border: 0;
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      background: #eeeeee;
-      color: #111;
+    .meta-pill,
+    .pill,
+    .site-preview-tag,
+    .detail-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: #5c6780;
+      font-size: 13px;
+      font-weight: 780;
+      line-height: 1;
+      white-space: nowrap;
     }
 
-    .mini.danger {
+    .project-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
       background: transparent;
-      color: var(--red);
-      padding-left: 4px;
-      padding-right: 4px;
+      color: #65708d;
+      cursor: pointer;
+      line-height: 1;
+      flex: 0 0 auto;
     }
 
-    .mini.danger:hover {
-      color: #b3261e;
-      text-decoration: underline;
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5ff;
+      color: var(--blue);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .preview-column,
+    .form-column {
+      min-height: 0;
+    }
+
+    .preview-column {
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .preview-panel {
+      flex: 0 0 auto;
     }
 
     .preview-tools {
       display: inline-flex;
-      align-items: center;
       gap: 18px;
-      padding: 0;
-      background: transparent;
-      border: 0;
+      align-items: center;
     }
 
     .preview-lang-btn {
-      position: relative;
-      border: 0;
-      background: transparent;
-      color: #a7adba;
-      border-radius: 0;
-      padding: 0 0 7px;
-      font-size: 13px;
-      font-weight: 950;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .preview-lang-btn.active {
-      background: transparent;
-      color: #111;
-    }
-
-    .preview-lang-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 20px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--blue);
-      transform: translateX(-50%);
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: -0.01em;
     }
 
     .site-preview-card {
       cursor: pointer;
-      background: #fff;
-      border-radius: 18px;
-      transition: transform 0.16s ease;
+      border-radius: 12px;
     }
 
-    .site-preview-card:hover { transform: translateY(-2px); }
-
     .site-preview-image {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #eee;
-      border-radius: 18px;
-      overflow: hidden;
       position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #eef2f8;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #aaa;
-      font-size: 13px;
-      font-weight: 900;
-      border: 1px solid transparent;
+      color: #8d98ad;
+      font-size: 15px;
+      font-weight: 850;
     }
 
     .site-preview-image img {
@@ -462,516 +542,452 @@
 
     .site-category-badge {
       position: absolute;
-      top: 18px;
-      left: 18px;
-      background: #fff;
-      color: #111;
+      left: 24px;
+      top: 24px;
+      min-height: 36px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
       border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(22, 32, 54, 0.12);
     }
 
-    .site-preview-body { padding-top: 14px; }
+    .site-preview-body {
+      padding-top: 22px;
+    }
 
     .site-preview-title {
-      font-size: 24px;
-      line-height: 1.16;
-      font-weight: 950;
-      letter-spacing: -0.03em;
-      min-height: 56px;
+      color: var(--text);
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -0.04em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-height: 62px;
     }
 
     .site-preview-desc {
       margin-top: 12px;
-      color: #707786;
-      font-size: 16px;
-      line-height: 1.55;
+      color: #7b859d;
+      font-size: 15px;
+      line-height: 1.65;
       font-weight: 700;
-      min-height: 50px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-height: 50px;
     }
 
     .site-preview-divider {
-      height: 2px;
-      background: #f0f0f0;
-      margin: 20px 0 14px;
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0 14px;
     }
 
     .site-preview-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      min-height: 30px;
+      gap: 10px;
+      min-height: 34px;
     }
 
     .site-preview-tag {
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      border: 1px solid #e5e7eb;
-      border-radius: 7px;
-      padding: 0 10px;
-      color: #9aa1af;
-      font-size: 12px;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      height: 32px;
+      min-height: 32px;
+      border-radius: 8px;
+      color: #68738c;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .preview-meta {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .preview-meta-item {
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .preview-meta-label {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--muted-2);
+      font-size: 12px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-
-    .preview-meta-value {
-      width: 100%;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 900;
-      color: #222;
-      word-break: break-all;
-    }
-
-    .preview-meta-input,
-    .preview-meta-select {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: #fafafa;
-      border-radius: 16px;
-      padding: 14px 15px;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 400;
-      color: #111;
-      outline: none;
-      box-shadow: none;
-      transition: border 0.15s, background 0.15s;
-    }
-
-    .preview-meta-input:focus,
-    .preview-meta-select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12);
-    }
-
-    .preview-meta-select {
-      cursor: pointer;
-      padding-right: 42px;
-      appearance: auto;
     }
 
     .click-tip {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted-2);
-      font-weight: 800;
+      margin-top: 14px;
+      color: #9aa5bb;
       text-align: center;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .preview-actions {
+    .control-panel {
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 22px;
     }
 
-    .action-panel {
-      min-height: 116px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      overflow: visible;
-    }
-
-    .preview-actions {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: stretch;
-    }
-
-    .preview-actions-row {
+    .control-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      width: 100%;
-      align-items: center;
-    }
-
-    .preview-actions-row button {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 22px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .span-3 { grid-column: span 3; }
-    .span-4 { grid-column: span 4; }
-    .span-5 { grid-column: span 5; }
-    .span-6 { grid-column: span 6; }
-    .span-12 { grid-column: span 12; }
-
-    label {
-      font-size: 13px;
-      font-weight: 900;
-      color: #222;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: #fafafa;
-      border-radius: 16px;
-      padding: 14px 15px;
-      font: inherit;
-      font-size: 15px;
-      outline: none;
-      transition: border 0.15s, background 0.15s;
-    }
-
-    textarea {
-      min-height: 104px;
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: #111;
-      background: #fff;
-    }
-
-
-    input.required-error,
-    textarea.required-error,
-    select.required-error,
-    .preview-meta-input.required-error,
-    .preview-meta-select.required-error {
-      border-color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.045) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    input.required-error::placeholder,
-    textarea.required-error::placeholder {
-      color: var(--blue);
-      opacity: 1;
-      font-weight: 800;
-    }
-
-    .file-list.required-error,
-    input[type="file"].required-error {
-      border-color: var(--blue) !important;
-      background: rgba(79, 99, 255, 0.045) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    .file-list.required-error .file-placeholder {
-      color: var(--blue);
-      background: rgba(79, 99, 255, 0.025);
-      font-weight: 950;
-    }
-
-    .required-error:focus {
-      border-color: var(--blue) !important;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12) !important;
-    }
-
-    input:-webkit-autofill,
-    textarea:-webkit-autofill,
-    select:-webkit-autofill {
-      -webkit-box-shadow: 0 0 0 1000px #fafafa inset !important;
-      -webkit-text-fill-color: #111 !important;
-      caret-color: #111;
-    }
-
-    input[type="file"] {
-      padding: 12px;
-      cursor: pointer;
-      background: #fff;
-    }
-
-    .hint {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 106px;
-      margin-top: 2px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-    }
-
-
-    #coverFileList {
-      height: 126px;
-      overflow-y: auto;
-    }
-
-    #galleryFileList {
-      height: 260px;
-      max-height: 260px;
-      overflow-y: auto;
-      align-content: flex-start;
-    }
-
-    #coverFileList::-webkit-scrollbar,
-    #galleryFileList::-webkit-scrollbar,
-    .project-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    #coverFileList::-webkit-scrollbar-thumb,
-    #galleryFileList::-webkit-scrollbar-thumb,
-    .project-list::-webkit-scrollbar-thumb {
-      background: #d6dae2;
-      border-radius: 999px;
-    }
-
-    .file-placeholder {
-      flex: 1;
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted-2);
-      font-size: 13px;
-      font-weight: 850;
-      border-radius: 12px;
-      background: #fafafa;
-    }
-
-    .file-chip {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 850;
-      color: #555;
       min-width: 0;
     }
 
-    .file-chip.pending {
-      background: var(--green-soft);
-      border-color: var(--green-border);
-      color: #14743a;
+    .field.span-2 {
+      grid-column: span 2;
     }
 
-    .file-chip.existing {
-      color: #999;
-      background: #fafafa;
+    label {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 850;
     }
 
-    .file-chip span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .file-chip button {
-      flex: 0 0 auto;
-      width: 22px;
-      height: 22px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.8);
-      color: #111;
-      font-weight: 950;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .chip-preview {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 168px;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      object-fit: cover;
+    input,
+    select,
+    textarea {
+      width: 100%;
       border: 1px solid var(--border);
+      border-radius: 12px;
       background: #fff;
-      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
-      transition: opacity 0.12s ease, transform 0.12s ease;
-      z-index: 9999;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
 
-    .file-chip:hover .chip-preview {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    button.main {
-      border: 0;
-      background: var(--black);
-      color: #fff;
-      font-weight: 900;
-      border-radius: 999px;
-      padding: 15px 22px;
+    input,
+    select {
+      min-height: 56px;
+      padding: 0 16px;
       font-size: 15px;
+      font-weight: 650;
+    }
+
+    textarea {
+      min-height: 322px;
+      padding: 18px;
+      resize: vertical;
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 650;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 50px;
+      padding-right: 46px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15' fill='none'%3E%3Cpath d='M4 5.8L7.5 9.2L11 5.8' stroke='%23637088' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 15px 15px;
     }
 
-    button.main:hover { transform: translateY(-1px); }
-
-    button:disabled {
-      opacity: 0.45;
+    .readonly-muted,
+    input:disabled {
+      background: #f2f5fa;
+      color: #99a4b8;
       cursor: not-allowed;
-      transform: none;
+      -webkit-text-fill-color: #99a4b8;
     }
 
-    .secondary {
-      background: #eeeeee !important;
-      color: #111 !important;
-    }
-
-    .danger-main {
-      background: transparent !important;
-      color: var(--red) !important;
-      box-shadow: none !important;
-    }
-
-    .danger-main:hover {
-      text-decoration: underline;
-      transform: none !important;
-    }
-
-
-    #saveBtn {
-      background: var(--blue) !important;
-      color: #fff !important;
-      box-shadow: 0 12px 26px rgba(79, 99, 255, 0.22);
-      min-height: 48px;
-    }
-
-    #saveBtn:hover {
-      background: #3f53f6 !important;
-    }
-
-    #deleteBtn {
-      background: transparent !important;
-      color: #e36a6a !important;
-      box-shadow: none !important;
-      min-height: 48px;
-    }
-
-    .status {
-      min-height: 24px;
-      font-weight: 800;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .status.ok { color: var(--green); }
-    .status.err { color: var(--red); }
-
-
-    input.required-error,
-    textarea.required-error,
-    select.required-error,
-    .preview-meta-input.required-error,
-    .preview-meta-select.required-error,
-    input[type="file"].required-error {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: none !important;
-    }
-
-    .file-list.required-error {
-      border-color: var(--border) !important;
-      background: #fff !important;
-      box-shadow: none !important;
-    }
-
-    .file-list.required-error .file-placeholder {
-      color: var(--blue) !important;
-      background: transparent !important;
-      font-weight: 850 !important;
-    }
-
-    .required-error:focus {
-      border-color: var(--blue) !important;
-      background: #fff !important;
-      box-shadow: none !important;
-    }
-
-
-    .status:empty {
+    .hidden-field {
       display: none;
     }
 
-    .preview-log {
-      margin-top: 18px;
+    .actions-card {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .primary-btn,
+    .danger-btn {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+    }
+
+    .primary-btn {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(23, 101, 255, 0.22);
+    }
+
+    .primary-btn:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .danger-btn {
+      min-height: 42px;
+      background: transparent;
+      color: var(--red);
+      box-shadow: none;
+      font-size: 16px;
+    }
+
+    .danger-btn:hover {
+      text-decoration: underline;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .form-column {
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .form-panel {
+      min-height: 100%;
+    }
+
+    .editing-badge {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .form-section + .form-section {
+      margin-top: 28px;
+      padding-top: 28px;
       border-top: 1px solid var(--border);
+    }
+
+    .translation-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .translation-row.title-row {
+      align-items: end;
+    }
+
+    .translate-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 34px;
+    }
+
+    .description-row .translate-center {
+      padding-top: 70px;
+    }
+
+    .translate-inline-btn {
+      width: 48px;
+      height: 56px;
+      border: 1px solid #d4e4ff;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .translate-inline-btn:hover {
+      background: #f7faff;
+      border-color: var(--blue);
+      transform: none;
+    }
+
+    .translate-status {
+      min-height: 18px;
+      margin-top: 2px;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+      gap: 26px;
+    }
+
+    .upload-box {
+      min-height: 156px;
+      border: 2px dashed #d2dbea;
+      border-radius: 12px;
+      background: #fbfdff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .upload-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .upload-title {
+      color: #6b7590;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 850;
+    }
+
+    .upload-subtitle {
+      color: #9aa5bb;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 650;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .file-list {
+      min-height: 132px;
+      max-height: 160px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding-right: 4px;
+    }
+
+    #galleryFileList {
+      max-height: 176px;
+    }
+
+    .file-placeholder {
+      grid-column: 1 / -1;
+      min-height: 98px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fbfcff;
+      color: #9aa5bb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .file-thumb {
+      position: relative;
+      min-height: 84px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f2f5fa;
+    }
+
+    .file-thumb img {
+      width: 100%;
+      height: 84px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .file-name {
+      padding: 7px 8px;
+      color: #5d6881;
+      background: #fff;
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 760;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .file-thumb.pending {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+
+    .file-thumb.pending .file-name {
+      color: #14743a;
+      background: var(--green-soft);
+    }
+
+    .preview-log {
+      margin-top: 26px;
       padding-top: 18px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
       line-height: 1.7;
-      word-break: break-all;
+      font-weight: 650;
     }
 
-    .preview-log strong { color: #111; }
+    .preview-log strong {
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .required-error {
+      border-color: var(--blue) !important;
+      background: #fff !important;
+      box-shadow: 0 0 0 3px rgba(23, 101, 255, 0.12) !important;
+    }
+
+    .required-error::placeholder {
+      color: var(--blue);
+      font-weight: 800;
+    }
 
     .modal {
       position: fixed;
@@ -980,905 +996,23 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: rgba(0,0,0,0.42);
-      z-index: 100;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      width: min(980px, calc(100vw - 48px));
-      max-height: calc(100vh - 48px);
-      overflow: auto;
-      background: #fff;
-      border-radius: 32px;
-      box-shadow: 0 30px 100px rgba(0,0,0,0.25);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 2;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.9);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-      cursor: pointer;
-      font-size: 20px;
-      font-weight: 950;
-    }
-
-    .detail-hero {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #f2f2f2;
-      overflow: hidden;
-      border-radius: 32px 32px 0 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #aaa;
-      font-weight: 900;
-    }
-
-    .detail-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .detail-dots {
-      position: absolute;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
-      display: inline-flex;
-      gap: 8px;
-      background: rgba(0,0,0,0.12);
-      backdrop-filter: blur(6px);
-      border-radius: 999px;
-      padding: 6px 10px;
-    }
-
-    .detail-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: 0;
-      background: rgba(255,255,255,0.5);
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .detail-dot.active {
-      width: 26px;
-      background: #fff;
-    }
-
-    .detail-body { padding: 28px 34px 34px; }
-
-    .detail-top-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .detail-title {
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.02;
-      font-weight: 950;
-      letter-spacing: -0.05em;
-      margin-bottom: 14px;
-    }
-
-    .detail-desc {
-      color: #687080;
-      font-size: 18px;
-      line-height: 1.7;
-      font-weight: 700;
-      max-width: 760px;
-    }
-
-    .detail-divider {
-      height: 1px;
-      background: #ececec;
-      margin: 28px 0;
-    }
-
-    .detail-info {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 24px;
-    }
-
-    .detail-info-title {
-      font-size: 13px;
-      font-weight: 950;
-      color: var(--muted-2);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .detail-info-main {
-      font-size: 16px;
-      font-weight: 900;
-      line-height: 1.6;
-      color: #111;
-      white-space: pre-line;
-    }
-
-    .detail-info-sub {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.7;
-      color: #677080;
-      white-space: pre-line;
-    }
-
-    .detail-tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .detail-tag {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid #dde1e7;
-      border-radius: 8px;
-      padding: 6px 10px;
-      color: #8f97a4;
-      font-size: 12px;
-      font-weight: 950;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #fff;
-    }
-
-    .form-column {
-      min-height: 760px;
-    }
-
-    @media (max-width: 1180px) {
-      .layout {
-        grid-template-columns: 320px 1fr;
-      }
-
-      .preview-column {
-        grid-column: 1 / 2;
-      }
-
-      .form-column {
-        grid-column: 2 / 3;
-        grid-row: 1 / span 2;
-      }
-
-      .sticky-column {
-        position: static;
-        max-height: none;
-      }
-
-      .project-list {
-        max-height: none;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-
-      .preview-column,
-      .form-column {
-        grid-column: auto;
-        grid-row: auto;
-      }
-
-      .detail-info {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page {
-        width: min(100vw - 24px, 1500px);
-        padding-top: 18px;
-      }
-
-      .span-3, .span-4, .span-5, .span-6, .span-12 {
-        grid-column: span 12;
-      }
-
-      .panel {
-        padding: 18px;
-        border-radius: 22px;
-      }
-
-      .modal-card {
-        width: calc(100vw - 20px);
-        border-radius: 24px;
-      }
-
-      .detail-hero {
-        border-radius: 24px 24px 0 0;
-      }
-
-      .detail-body {
-        padding: 22px;
-      }
-    }
-
-    /* === CLEAN LAYOUT V2: 单一布局系统，删除旧的多轮覆盖逻辑 === */
-    :root {
-      --admin-frame-width: min(1500px, calc(100vw - 40px));
-      --admin-frame-height: clamp(720px, calc(100vh - 48px), 900px);
-      --admin-gap: clamp(16px, 1.45vw, 22px);
-      --admin-list-col: clamp(286px, 21vw, 320px);
-      --admin-preview-col: clamp(340px, 25vw, 390px);
-    }
-
-    html {
-      width: 100%;
-      min-height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      background: var(--bg);
-    }
-
-    body {
-      width: 100%;
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px 0;
-      display: block;
-      background: var(--bg);
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    .page {
-      width: var(--admin-frame-width);
-      height: var(--admin-frame-height);
-      margin: 0 auto;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .layout {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: var(--admin-list-col) var(--admin-preview-col) minmax(560px, 1fr);
-      gap: var(--admin-gap);
-      align-items: stretch;
-      overflow: visible;
-      padding: 0;
-    }
-
-    .column {
-      min-width: 0;
-      height: 100%;
-    }
-
-    .sticky-column {
-      position: static;
-      top: auto;
-      max-height: none;
-      overflow: visible;
-    }
-
-    .list-column,
-    .preview-column,
-    .form-column {
-      height: 100%;
-      min-height: 0;
-      max-height: none;
-      align-self: stretch;
-    }
-
-    /* 左栏：顶部模式 + 筛选固定，作品列表单独滚动 */
-    .list-column {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      overflow: hidden;
-    }
-
-    .mode-panel {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-
-    .mode-tabs {
-      width: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 42px;
-      margin: 0 auto;
-    }
-
-    .list-column > .panel + .panel {
-      margin-top: 0;
-    }
-
-    .list-panel {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .project-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      max-height: none;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 18px 6px 8px 0;
-      margin-top: 18px;
-    }
-
-    /* 分类 Tab：单行右滑，和下方列表数量彻底解耦 */
-    .category-tabs {
-      flex: 0 0 34px;
-      width: 100%;
-      max-width: 100%;
-      min-height: 34px;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0 2px 6px 4px;
-      margin: 0 0 10px 0;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .category-tabs::-webkit-scrollbar {
-      display: none;
-      width: 0;
-      height: 0;
-    }
-
-    .category-tab {
-      flex: 0 0 auto;
-      min-width: 0;
-      width: auto;
-      height: 28px;
-      padding: 0 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 950;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .category-tab[data-category-filter="All"] {
-      min-width: 44px;
-      padding-left: 10px;
-      padding-right: 10px;
-    }
-
-    .category-tab.active {
-      color: var(--blue);
-      background: var(--blue-soft);
-      border-color: rgba(79, 99, 255, 0.35);
-    }
-
-    .add-card {
-      flex: 0 0 58px;
-      min-height: 58px;
-      height: 58px;
-      border-radius: 16px;
-      font-size: 15px;
-      margin-top: 2px;
-    }
-
-    /* 中栏：固定列高，保存区用 margin-top:auto 贴近底部 */
-    .preview-column,
-    .preview-column.sticky-column {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      height: 100%;
-      min-height: 0;
-      max-height: none;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding-right: 2px;
-    }
-
-    .preview-column > .panel,
-    .preview-column > .panel + .panel {
-      margin-top: 0;
-      flex: 0 0 auto;
-    }
-
-    .preview-column .action-panel {
-      margin-top: auto;
-      flex: 0 0 auto;
-      min-height: 112px;
-      height: auto;
-      padding: 22px;
-      overflow: visible;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .preview-actions {
-      width: 100%;
-      height: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: stretch;
-      justify-content: center;
-    }
-
-    .preview-actions-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .preview-actions-row button,
-    #saveBtn,
-    #deleteBtn {
-      width: 100%;
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-    }
-
-    #saveBtn {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 12px 26px rgba(79, 99, 255, 0.22);
-    }
-
-    #saveBtn:hover {
-      background: #3f53f6;
-    }
-
-    #deleteBtn {
-      background: transparent;
-      color: #e36a6a;
-      box-shadow: none;
-    }
-
-    #deleteBtn:hover {
-      background: transparent;
-      color: var(--red);
-      text-decoration: underline;
-      transform: none;
-    }
-
-    .status:empty {
-      display: none;
-    }
-
-    /* 右栏：作为视觉高度基准，内容多时只在右栏内部滚动 */
-    .form-column {
-      height: 100%;
-      min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding-bottom: 22px;
-    }
-
-    .form-column .preview-log {
-      margin-bottom: 0;
-    }
-
-    /* 中栏信息输入区：和右侧表单统一 */
-    .preview-meta {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .preview-meta-item,
-    .preview-meta-field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: none;
-    }
-
-    .preview-meta-label,
-    .preview-meta-field label {
-      font-size: 13px;
-      font-weight: 900;
-      color: #222;
-      text-transform: none;
-      letter-spacing: 0;
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .preview-meta-input,
-    .preview-meta-select,
-    .preview-meta-value {
-      width: 100%;
-      min-height: 48px;
-      border: 1px solid var(--border);
-      background: #fafafa;
-      border-radius: 16px;
-      padding: 14px 15px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 400;
-      color: #111;
-      line-height: 1.35;
-      outline: none;
-      box-shadow: none;
-      transition: border 0.15s, background 0.15s, box-shadow 0.15s;
-    }
-
-    .preview-meta-value {
-      display: flex;
-      align-items: center;
-    }
-
-    .preview-meta-input:disabled,
-    .preview-meta-input.readonly-muted {
-      background: #f3f4f6;
-      color: #9aa1af;
-      cursor: not-allowed;
-      -webkit-text-fill-color: #9aa1af;
-    }
-
-    .preview-meta-input::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-      color: #7a7f8d;
-      opacity: 1;
-      font-weight: 400;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus,
-    .preview-meta-input:focus,
-    .preview-meta-select:focus {
-      border-color: var(--blue);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12);
-    }
-
-    select,
-    .preview-meta-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      cursor: pointer;
-      padding-right: 56px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.5 5.25L7 8.75L10.5 5.25' stroke='%236f7684' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 18px center;
-      background-size: 14px 14px;
-    }
-
-    select::-ms-expand,
-    .preview-meta-select::-ms-expand {
-      display: none;
-    }
-
-    .site-preview-title {
-      min-height: 58px;
-      display: -webkit-box;
-      white-space: normal;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      word-break: break-word;
-    }
-
-    /* 文件区域：保留滚动和删除交互 */
-    #coverFileList {
-      height: 126px;
-      max-height: 126px;
-      overflow-y: auto;
-    }
-
-    #galleryFileList {
-      height: 260px;
-      max-height: 260px;
-      overflow-y: auto;
-      align-content: flex-start;
-    }
-
-    .file-list.required-error {
-      border-color: var(--border);
-      background: #fff;
-      box-shadow: none;
-    }
-
-    .file-list.required-error .file-placeholder {
-      color: var(--muted-2);
-      background: transparent;
-      font-weight: 900;
-    }
-
-    input.required-error,
-    textarea.required-error,
-    select.required-error,
-    input[type="file"].required-error,
-    .preview-meta-input.required-error,
-    .preview-meta-select.required-error {
-      border-color: var(--blue);
-      background: rgba(79, 99, 255, 0.025);
-      box-shadow: 0 0 0 3px rgba(79, 99, 255, 0.12);
-    }
-
-    .project-list::-webkit-scrollbar,
-    .preview-column::-webkit-scrollbar,
-    .form-column::-webkit-scrollbar,
-    #coverFileList::-webkit-scrollbar,
-    #galleryFileList::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .project-list::-webkit-scrollbar-thumb,
-    .preview-column::-webkit-scrollbar-thumb,
-    .form-column::-webkit-scrollbar-thumb,
-    #coverFileList::-webkit-scrollbar-thumb,
-    #galleryFileList::-webkit-scrollbar-thumb {
-      background: #d6dae2;
-      border-radius: 999px;
-    }
-
-    /* 小屏幕：取消固定外框，改为自然纵向排列 */
-    @media (max-width: 1180px) {
-      :root {
-        --admin-frame-width: min(100vw - 32px, 1100px);
-        --admin-frame-height: auto;
-      }
-
-      body {
-        padding: 20px 0 40px;
-        overflow-y: auto;
-      }
-
-      .page {
-        height: auto;
-      }
-
-      .layout {
-        height: auto;
-        grid-template-columns: 320px 1fr;
-      }
-
-      .preview-column {
-        grid-column: 1 / 2;
-      }
-
-      .form-column {
-        grid-column: 2 / 3;
-        grid-row: 1 / span 2;
-      }
-
-      .list-column,
-      .preview-column,
-      .form-column {
-        height: auto;
-        overflow: visible;
-      }
-
-      .project-list {
-        max-height: 520px;
-        overflow-y: auto;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .preview-column,
-      .form-column {
-        grid-column: auto;
-        grid-row: auto;
-      }
-
-      .detail-info {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      :root {
-        --admin-frame-width: calc(100vw - 24px);
-      }
-
-      .page {
-        width: var(--admin-frame-width);
-      }
-
-      .span-3, .span-4, .span-5, .span-6, .span-12 {
-        grid-column: span 12;
-      }
-
-      .panel {
-        padding: 18px;
-        border-radius: 22px;
-      }
-
-      .modal-card {
-        width: calc(100vw - 20px);
-        border-radius: 24px;
-      }
-
-      .detail-hero {
-        border-radius: 24px 24px 0 0;
-      }
-
-      .detail-body {
-        padding: 22px;
-      }
-    }
-
-
-
-
-    /* === Preview text clamp fix: title/desc use normal two-line end ellipsis === */
-    .site-preview-title {
-      min-height: 58px !important;
-      display: -webkit-box !important;
-      white-space: normal !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      -webkit-line-clamp: 2 !important;
-      line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      word-break: break-word !important;
-    }
-
-    .site-preview-desc {
-      min-height: 50px !important;
-      display: -webkit-box !important;
-      white-space: normal !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      -webkit-line-clamp: 2 !important;
-      line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      word-break: break-word !important;
-    }
-
-    /* === Translate button layout: placed between Chinese and English fields === */
-    .field.translate-target-field {
-      position: relative;
-    }
-
-    .translate-inline-btn {
-      position: absolute;
-      left: -9px;
-      top: 47px;
-      z-index: 4;
-      width: 28px;
-      height: 28px;
-      border: 1px solid rgba(79, 99, 255, 0.28);
-      border-radius: 999px;
-      background: #fff;
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 950;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(79, 99, 255, 0.10);
-      transform: translate(-50%, -50%);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .translate-inline-btn:hover {
-      transform: translate(-50%, -50%) translateY(-1px);
-      border-color: var(--blue);
-      background: var(--blue-soft);
-    }
-
-    .translate-inline-btn:active {
-      transform: translate(-50%, -50%);
-    }
-
-    .field.translate-target-field textarea + .translate-inline-btn,
-    .field.translate-desc-field .translate-inline-btn {
-      top: 76px;
-    }
-
-    .translate-inline-btn:disabled {
-      transform: translate(-50%, -50%) !important;
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    .translate-status {
-      min-height: 18px;
-      margin-top: -2px;
-      color: var(--muted-2);
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .translate-status.ok {
-      color: var(--green);
-    }
-
-    .translate-status.err {
-      color: var(--red);
-    }
-
-    .translate-status:empty {
-      display: none;
-    }
-
-    @media (max-width: 720px) {
-      .translate-inline-btn {
-        position: static;
-        width: auto;
-        height: 26px;
-        padding: 0 9px;
-        margin-top: -2px;
-        align-self: flex-start;
-        border-radius: 999px;
-      }
-    }
-
-
-    /* === FRONT DETAIL MODAL ALIGN: 后台详情预览对齐前台作品详情页 === */
-    .modal {
       background: rgba(0, 0, 0, 0.78);
-      padding: 24px;
+      z-index: 1000;
+    }
+
+    .modal.open {
+      display: flex;
     }
 
     .modal-card {
-      width: min(1024px, calc(100vw - 48px));
+      position: relative;
+      width: min(1080px, calc(100vw - 48px));
       max-height: 90vh;
       overflow-y: auto;
       overflow-x: hidden;
-      border-radius: 32px;
+      border-radius: 30px;
       background: #fff;
-      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.26);
     }
 
     .modal-card::-webkit-scrollbar {
@@ -1887,46 +1021,41 @@
     }
 
     .modal-close {
+      position: absolute;
       top: 16px;
       right: 16px;
+      z-index: 10;
       width: 44px;
       height: 44px;
-      z-index: 30;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.72);
-      box-shadow: none;
-      font-size: 26px;
-      line-height: 1;
       color: #111;
-    }
-
-    .modal-close:hover {
-      background: rgba(0, 0, 0, 0.08);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
     }
 
     .detail-hero {
+      position: relative;
       width: 100%;
       height: min(68vh, 680px);
       min-height: 360px;
-      max-height: 68vh;
-      aspect-ratio: auto;
-      border-radius: 32px 32px 0 0;
-      background: #e5e7eb;
       overflow: hidden;
-      position: relative;
+      border-radius: 30px 30px 0 0;
+      background: #e5e9f0;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #8d98ad;
+      font-weight: 850;
     }
 
     .detail-hero img {
       width: 100%;
       height: 100%;
-      max-width: 100%;
-      max-height: 100%;
       object-fit: contain;
       display: block;
-      background: #e5e7eb;
-      cursor: default;
+      background: #e5e9f0;
     }
 
     .detail-hero::after {
@@ -1940,71 +1069,20 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.18), transparent);
     }
 
-    .detail-slide-count {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      z-index: 12;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.45);
-      color: #fff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1;
-    }
-
-    .detail-dots {
-      left: 50%;
-      bottom: 20px;
-      z-index: 12;
-      gap: 8px;
-      padding: 0;
-      background: transparent;
-      backdrop-filter: none;
-      box-shadow: none;
-    }
-
-    .detail-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      transition: width 0.16s ease, background 0.16s ease;
-    }
-
-    .detail-dot:hover {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .detail-dot.active {
-      width: 32px;
-      background: #fff;
-    }
-
     .detail-nav {
       position: absolute;
       top: 0;
-      z-index: 11;
+      z-index: 5;
       width: 12.5%;
       height: 100%;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      opacity: 0;
-      cursor: pointer;
       background: transparent;
       color: #fff;
       font-size: 64px;
       font-weight: 300;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      opacity: 0;
+      cursor: pointer;
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.22s ease, background 0.22s ease;
+      transition: opacity 0.18s ease, background 0.18s ease;
     }
 
     .detail-nav.prev {
@@ -2020,11 +1098,50 @@
     }
 
     .detail-nav.prev:hover {
-      background: linear-gradient(to right, rgba(0, 0, 0, 0.38), transparent);
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.34), transparent);
     }
 
     .detail-nav.next:hover {
-      background: linear-gradient(to left, rgba(0, 0, 0, 0.38), transparent);
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.34), transparent);
+    }
+
+    .detail-slide-count {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .detail-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .detail-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: width 0.16s ease, background 0.16s ease;
+    }
+
+    .detail-dot.active {
+      width: 32px;
+      background: #fff;
     }
 
     .detail-body {
@@ -2032,6 +1149,8 @@
     }
 
     .detail-top-meta {
+      display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -2040,150 +1159,219 @@
       background: #111;
       color: #fff;
       border-color: #111;
-      border-radius: 6px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 950;
-    }
-
-    .detail-top-meta .pill:not(:first-child) {
-      border: 0;
-      background: transparent;
-      color: #6b7280;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      padding: 0;
     }
 
     .detail-title {
+      margin-bottom: 20px;
+      color: var(--text);
       font-size: clamp(42px, 5vw, 64px);
       line-height: 1.05;
-      margin-bottom: 20px;
+      font-weight: 950;
+      letter-spacing: -0.05em;
     }
 
     .detail-desc {
-      color: #6b7280;
-      font-size: clamp(24px, 2.5vw, 32px);
-      line-height: 1.35;
+      max-width: 780px;
+      color: #6f7890;
+      font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.38;
       font-weight: 650;
-      max-width: 760px;
     }
 
     .detail-divider {
+      height: 1px;
       margin: 36px 0;
+      background: var(--border);
     }
 
     .detail-info {
+      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 48px 80px;
     }
 
     .detail-info-title {
-      color: #9ca3af;
+      margin-bottom: 14px;
+      color: #9aa5bb;
       font-size: 13px;
       font-weight: 950;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .detail-info-main {
-      font-size: 18px;
-      font-weight: 900;
       color: #111;
+      font-size: 18px;
+      line-height: 1.6;
+      font-weight: 900;
+      white-space: pre-line;
     }
 
     .detail-info-sub {
-      color: #6b7280;
+      margin-top: 10px;
+      color: #6f7890;
       font-size: 16px;
-      font-weight: 800;
+      line-height: 1.7;
+      font-weight: 780;
+      white-space: pre-line;
     }
 
-    @media (max-width: 720px) {
-      .modal {
-        padding: 10px;
+    .detail-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .detail-tag {
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1500px) {
+      .layout {
+        grid-template-columns: 360px 420px minmax(580px, 1fr);
       }
 
-      .modal-card {
-        width: calc(100vw - 20px);
-        max-height: calc(100vh - 20px);
-        border-radius: 24px;
+      .project-card {
+        grid-template-columns: 104px minmax(0, 1fr) 38px;
+        gap: 12px;
+      }
+
+      .thumb {
+        width: 104px;
+        height: 80px;
+      }
+
+      .project-title {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      body {
+        padding: 16px 0 32px;
+      }
+
+      :root {
+        --page-width: min(1100px, calc(100vw - 24px));
+      }
+
+      .layout {
+        grid-template-columns: 360px 1fr;
+      }
+
+      .form-column {
+        grid-column: 2 / 3;
+        grid-row: 1 / span 2;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-column {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .translation-row,
+      .upload-grid,
+      .detail-info {
+        grid-template-columns: 1fr;
+      }
+
+      .translate-center,
+      .description-row .translate-center {
+        padding-top: 0;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .panel-pad {
+        padding: 20px;
+      }
+
+      .mode-tabs {
+        gap: 34px;
+      }
+
+      .project-card {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+
+      .project-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+
+      .thumb {
+        width: 96px;
+        height: 76px;
+      }
+
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.span-2 {
+        grid-column: auto;
+      }
+
+      textarea {
+        min-height: 220px;
       }
 
       .detail-hero {
         height: 52vh;
         min-height: 280px;
-        border-radius: 24px 24px 0 0;
       }
 
       .detail-body {
         padding: 28px 22px 34px;
       }
-
-      .detail-info {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
     }
-
-  /* === 最终修复：中栏预览标题和描述两行省略 === */
-#previewTitle.site-preview-title {
-  display: -webkit-box !important;
-  white-space: normal !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  -webkit-line-clamp: 2 !important;
-  line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  word-break: break-all !important;
-  min-height: 58px !important;
-  max-height: 58px !important;
-}
-
-#previewDesc.site-preview-desc {
-  display: -webkit-box !important;
-  white-space: normal !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  -webkit-line-clamp: 2 !important;
-  line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  word-break: break-all !important;
-  min-height: 50px !important;
-  max-height: 50px !important;
-}</style>
+  </style>
 </head>
 <body>
   <main class="page">
     <div class="layout">
-      <div class="column sticky-column list-column">
+      <aside class="column list-column">
         <section class="panel mode-panel">
-          <nav class="mode-tabs">
+          <nav class="mode-tabs" aria-label="内容类型">
             <button class="mode-tab active" type="button">作品</button>
             <button class="mode-tab disabled" type="button" title="下一步再做">文章</button>
           </nav>
         </section>
 
-        <section class="panel list-panel">
+        <section class="panel panel-pad list-panel">
           <div class="panel-title">
             <h2>作品列表</h2>
             <div id="projectCount" class="count">0 个作品</div>
           </div>
 
-          <input id="searchInput" class="search" placeholder="搜索标题 / ID / 分类" />
+          <div class="search-wrap">
+            <input id="searchInput" class="search" placeholder="搜索作品标题 / ID / 分类" autocomplete="off" />
+          </div>
 
-          <div id="categoryTabs" class="category-tabs"></div>
+          <div id="categoryTabs" class="category-tabs" aria-label="分类筛选"></div>
 
           <button id="addProjectCard" class="add-card" type="button">＋ 添加作品</button>
 
           <div id="projectList" class="project-list"></div>
         </section>
-      </div>
+      </aside>
 
-      <div class="column sticky-column preview-column">
-        <section class="panel">
+      <section class="column preview-column">
+        <section class="panel panel-pad preview-panel">
           <div class="panel-title">
-            <h2>预览</h2>
+            <h2>作品预览</h2>
             <div class="preview-tools">
               <button id="previewZhBtn" class="preview-lang-btn active" type="button">中</button>
               <button id="previewEnBtn" class="preview-lang-btn" type="button">EN</button>
@@ -2207,93 +1395,131 @@
           <div class="click-tip">点击预览卡片，可查看详情页预览</div>
         </section>
 
-        <section class="panel meta-panel">
-          <div id="previewMeta" class="preview-meta"></div>
-        </section>
+        <section class="panel panel-pad control-panel">
+          <form id="projectForm" autocomplete="off" novalidate>
+            <div class="control-grid">
+              <div class="field">
+                <label for="category">分类</label>
+                <select id="category" name="category">
+                  <option value="VIDEO">产品视觉</option>
+                  <option value="DESIGN" selected>建模渲染</option>
+                  <option value="DEV">AI视觉</option>
+                  <option value="PHOTO">其他探索</option>
+                </select>
+              </div>
 
-        <section class="panel action-panel">
-          <div class="preview-actions">
-            <div class="preview-actions-row">
-              <button id="saveBtn" class="main" type="submit" form="projectForm">保存作品</button>
-              <button id="deleteBtn" class="main danger-main" type="button" disabled>删除当前作品</button>
+              <div class="field">
+                <label for="tools">工具标签</label>
+                <input id="tools" name="tools" autocomplete="off" placeholder="例如：PHO|Blender|AI" />
+                <div class="hint">多个工具可用 | 或逗号分隔。</div>
+              </div>
+
+              <div class="field">
+                <label for="projectId">作品 ID</label>
+                <input id="projectId" name="projectId" autocomplete="off" placeholder="自动生成" />
+              </div>
+
+              <div class="field">
+                <label for="order">排序</label>
+                <input id="order" name="order" autocomplete="off" type="number" min="1" placeholder="自动排到最后" />
+              </div>
+
+              <div class="field hidden-field">
+                <label for="projectYear">年份</label>
+                <input id="projectYear" name="projectYear" autocomplete="off" />
+              </div>
             </div>
+          </form>
+
+          <div class="actions-card">
+            <button id="saveBtn" class="primary-btn" type="submit" form="projectForm">▣　保存作品</button>
+            <button id="deleteBtn" class="danger-btn" type="button" disabled>删除当前作品</button>
             <div id="status" class="status"></div>
           </div>
         </section>
-      </div>
+      </section>
 
-      <section class="panel column form-column">
-        <div class="panel-title">
-          <h2 id="formTitle">新增作品</h2>
-          <div id="editingBadge" class="count">未选择作品</div>
-        </div>
+      <section class="column form-column">
+        <section class="panel panel-pad form-panel">
+          <div class="panel-title">
+            <h2 id="formTitle">文案区 / 新增作品</h2>
+            <div id="editingBadge" class="editing-badge">未选择作品</div>
+          </div>
 
-        <form id="projectForm" autocomplete="off" novalidate>
-          <div class="grid">
-            <div class="field span-4">
-              <label for="category">分类</label>
-              <select id="category" name="category">
-                <option value="VIDEO">产品视觉</option>
-                <option value="DESIGN" selected>建模渲染</option>
-                <option value="DEV">AI视觉</option>
-                <option value="PHOTO">其他探索</option>
-              </select>
+          <div class="form-section">
+            <div class="translation-row title-row">
+              <div class="field">
+                <label for="titleZh">标题</label>
+                <input id="titleZh" name="titleZh" form="projectForm" autocomplete="off" placeholder="例如：亚马逊电商主图设计" />
+              </div>
+
+              <div class="translate-center">
+                <button id="translateTitleBtn" class="translate-inline-btn" type="button" title="将中文标题生成英文">译</button>
+              </div>
+
+              <div class="field">
+                <label for="titleEn">&nbsp;</label>
+                <input id="titleEn" name="titleEn" form="projectForm" autocomplete="off" placeholder="Amazon E-commerce Main Image Design" />
+                <div id="titleTranslateStatus" class="translate-status"></div>
+              </div>
             </div>
+          </div>
 
-            <div class="field span-5">
-              <label for="tools">工具标签</label>
-              <input id="tools" name="tools" autocomplete="off" placeholder="例如：Photoshop|Blender|AI" />
-              <div class="hint">多个工具可用 | 或逗号分隔，保存时会自动转成 |。</div>
+          <div class="form-section">
+            <div class="translation-row description-row">
+              <div class="field">
+                <label for="descriptionZh">设计说明</label>
+                <textarea id="descriptionZh" name="descriptionZh" form="projectForm" placeholder="用一段话说明这个项目的视觉方向、卖点或产出。"></textarea>
+              </div>
+
+              <div class="translate-center">
+                <button id="translateDescBtn" class="translate-inline-btn" type="button" title="将中文设计说明生成英文">译</button>
+              </div>
+
+              <div class="field">
+                <label for="descriptionEn">&nbsp;</label>
+                <textarea id="descriptionEn" name="descriptionEn" form="projectForm" placeholder="English description for the project."></textarea>
+                <div id="descTranslateStatus" class="translate-status"></div>
+              </div>
             </div>
+          </div>
 
-            <div class="field span-3">
-              <label for="order">排序</label>
-              <input id="order" name="order" autocomplete="off" type="number" min="1" placeholder="自动排到最后" />
-            </div>
+          <div class="form-section">
+            <div class="upload-grid">
+              <div class="field">
+                <label for="cover">封面图</label>
+                <label class="upload-box" for="cover">
+                  <span>
+                    <span class="upload-icon">☁</span>
+                    <span class="upload-title">点击或拖拽上传封面图</span><br />
+                    <span class="upload-subtitle">建议尺寸 1600×900，jpg / png</span>
+                  </span>
+                </label>
+                <input id="cover" name="cover" form="projectForm" type="file" accept="image/*" />
+                <div id="coverFileList" class="file-list"></div>
+                <div class="hint">新增作品必须上传封面。编辑已有作品时不上传则保留原封面。</div>
+              </div>
 
-            <div class="field span-6">
-              <label for="titleZh">中文标题</label>
-              <input id="titleZh" name="titleZh" autocomplete="off" placeholder="例如：助眠音箱产品视觉" />
-            </div>
-
-            <div class="field span-6 translate-target-field">
-              <label for="titleEn">英文标题</label>
-              <input id="titleEn" name="titleEn" autocomplete="off" placeholder="例如：Sleep Speaker Product Visuals" />
-              <button id="translateTitleBtn" class="translate-inline-btn" type="button" title="将中文标题生成英文">译</button>
-              <div id="titleTranslateStatus" class="translate-status"></div>
-            </div>
-
-            <div class="field span-6">
-              <label for="descriptionZh">中文描述</label>
-              <textarea id="descriptionZh" name="descriptionZh" placeholder="用一句话说明这个项目的视觉方向、卖点或产出。"></textarea>
-            </div>
-
-            <div class="field span-6 translate-target-field translate-desc-field">
-              <label for="descriptionEn">英文描述</label>
-              <textarea id="descriptionEn" name="descriptionEn" placeholder="English description for the project."></textarea>
-              <button id="translateDescBtn" class="translate-inline-btn" type="button" title="将中文描述生成英文">译</button>
-              <div id="descTranslateStatus" class="translate-status"></div>
-            </div>
-
-            <div class="field span-6">
-              <label for="cover">封面图</label>
-              <input id="cover" name="cover" type="file" accept="image/*" />
-              <div id="coverFileList" class="file-list"></div>
-              <div class="hint">新增作品必须上传封面。编辑已有作品时不上传则保留原封面。</div>
-            </div>
-
-            <div class="field span-6">
-              <label id="galleryLabel" for="gallery">详情图</label>
-              <input id="gallery" name="gallery" type="file" accept="image/*" multiple />
-              <div id="galleryFileList" class="file-list"></div>
-              <div class="hint">可多选。新增作品建议上传详情图。编辑已有作品时不上传则保留原详情图。</div>
+              <div class="field">
+                <label id="galleryLabel" for="gallery">详情图</label>
+                <label class="upload-box" for="gallery">
+                  <span>
+                    <span class="upload-icon">☁</span>
+                    <span class="upload-title">点击或拖拽上传详情图</span><br />
+                    <span class="upload-subtitle">支持多图上传</span>
+                  </span>
+                </label>
+                <input id="gallery" name="gallery" form="projectForm" type="file" accept="image/*" multiple />
+                <div id="galleryFileList" class="file-list"></div>
+                <div class="hint">可多选。编辑已有作品时不上传则保留原详情图。</div>
+              </div>
             </div>
           </div>
 
           <div class="preview-log">
             <strong>说明：</strong>点击左侧作品可加载到右侧编辑。删除默认只删除 CSV 数据，不删除图片文件夹。
           </div>
-        </form>
+        </section>
       </section>
     </div>
   </main>
@@ -2346,8 +1572,6 @@
       PHOTO: 'Exploration'
     };
 
-    const YEARS = ['2026', '2027', '2028', '2029', '2030'];
-
     const state = {
       projects: [],
       editingId: '',
@@ -2375,9 +1599,10 @@
       status: document.getElementById('status'),
       formTitle: document.getElementById('formTitle'),
       editingBadge: document.getElementById('editingBadge'),
-
       category: document.getElementById('category'),
       order: document.getElementById('order'),
+      projectId: document.getElementById('projectId'),
+      projectYear: document.getElementById('projectYear'),
       titleZh: document.getElementById('titleZh'),
       titleEn: document.getElementById('titleEn'),
       translateTitleBtn: document.getElementById('translateTitleBtn'),
@@ -2389,11 +1614,9 @@
       tools: document.getElementById('tools'),
       cover: document.getElementById('cover'),
       gallery: document.getElementById('gallery'),
-
       coverFileList: document.getElementById('coverFileList'),
       galleryFileList: document.getElementById('galleryFileList'),
       galleryLabel: document.getElementById('galleryLabel'),
-
       previewCard: document.getElementById('previewCard'),
       previewZhBtn: document.getElementById('previewZhBtn'),
       previewEnBtn: document.getElementById('previewEnBtn'),
@@ -2401,8 +1624,6 @@
       previewTitle: document.getElementById('previewTitle'),
       previewDesc: document.getElementById('previewDesc'),
       previewTags: document.getElementById('previewTags'),
-      previewMeta: document.getElementById('previewMeta'),
-
       detailModal: document.getElementById('detailModal'),
       modalClose: document.getElementById('modalClose'),
       detailHero: document.getElementById('detailHero'),
@@ -2416,36 +1637,9 @@
       detailTagList: document.getElementById('detailTagList')
     };
 
-    const previewIdInputId = 'previewProjectId';
-    const previewYearSelectId = 'previewYear';
-
     function categoryLabel(category, lang = state.previewLang) {
-      return lang === 'zh'
-        ? (CATEGORY_LABELS_ZH[category] || category || '分类')
-        : (CATEGORY_LABELS_EN[category] || category || 'Category');
-    }
-
-    function extractFilename(path) {
-      if (!path) return '';
-      return String(path).split('/').pop() || path;
-    }
-
-    function parseGallery(value) {
-      if (!value) return [];
-      if (Array.isArray(value)) return value.filter(Boolean);
-      return String(value)
-        .split('|')
-        .map(item => item.trim())
-        .filter(Boolean);
-    }
-
-    function splitTools(value) {
-      return String(value || '')
-        .replace(/，/g, '|')
-        .replace(/,/g, '|')
-        .split('|')
-        .map(item => item.trim())
-        .filter(Boolean);
+      if (lang === 'zh') return CATEGORY_LABELS_ZH[category] || category || '分类';
+      return CATEGORY_LABELS_EN[category] || category || 'Category';
     }
 
     function escapeHtml(text) {
@@ -2457,37 +1651,47 @@
         .replace(/'/g, '&#039;');
     }
 
-    function setStatus(message, type = '') {
-      el.status.textContent = message || '';
-      el.status.className = 'status' + (type ? ' ' + type : '');
+    function extractFilename(path) {
+      if (!path) return '';
+      return String(path).split('/').pop() || String(path);
     }
 
-    function getPreviewIdInput() {
-      return document.getElementById(previewIdInputId);
+    function parseGallery(value) {
+      if (!value) return [];
+      if (Array.isArray(value)) return value.filter(Boolean);
+      return String(value)
+        .split('|')
+        .map((item) => item.trim())
+        .filter(Boolean);
     }
 
-    function getPreviewYearSelect() {
-      return document.getElementById(previewYearSelectId);
+    function splitTools(value) {
+      return String(value || '')
+        .replace(/，/g, '|')
+        .replace(/,/g, '|')
+        .split('|')
+        .map((item) => item.trim())
+        .filter(Boolean);
     }
 
-    function getProjectId() {
-      const input = getPreviewIdInput();
-      return input ? input.value.trim() : '';
+    function normalizeTools(value) {
+      return splitTools(value).join('|');
     }
 
-    function getProjectYear() {
-      const select = getPreviewYearSelect();
-      return select ? select.value.trim() : '';
+    function getPrimaryToolTag(value) {
+      const tools = Array.isArray(value) ? value : splitTools(value);
+      return tools[0] || 'PHO';
     }
 
-    function setProjectId(value) {
-      const input = getPreviewIdInput();
-      if (input) input.value = value || '';
+    function getDisplayTags(category, toolsValue) {
+      return [
+        categoryLabel(category, 'zh'),
+        getPrimaryToolTag(toolsValue)
+      ].filter(Boolean).slice(0, 2);
     }
 
-    function setProjectYear(value) {
-      const select = getPreviewYearSelect();
-      if (select) select.value = value || '2026';
+    function getTrashIconSvg() {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.8c0-.66.54-1.2 1.2-1.2h5.6c.66 0 1.2.54 1.2 1.2V6"/><path d="M19 6l-1 13.2c-.05.69-.63 1.22-1.32 1.22H7.32c-.69 0-1.27-.53-1.32-1.22L5 6"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg>';
     }
 
     function sanitizeIdInput(value) {
@@ -2503,14 +1707,30 @@
       return String(new Date().getFullYear());
     }
 
-    function getAvailableYears(selectedYear) {
-      const yearSet = new Set([
-        getCurrentYear(),
-        ...YEARS,
-        String(selectedYear || '').trim()
-      ].filter(Boolean));
+    function getProjectId() {
+      return sanitizeIdInput(el.projectId.value);
+    }
 
-      return Array.from(yearSet).sort((a, b) => Number(a) - Number(b));
+    function getProjectYear() {
+      return String(el.projectYear.value || getCurrentYear()).trim();
+    }
+
+    function setProjectId(value) {
+      el.projectId.value = sanitizeIdInput(value);
+    }
+
+    function setProjectYear(value) {
+      el.projectYear.value = String(value || getCurrentYear()).trim();
+    }
+
+    function setStatus(message, type = '') {
+      el.status.textContent = message || '';
+      el.status.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    function setTranslateStatus(target, message, type = '') {
+      target.textContent = message || '';
+      target.className = 'translate-status' + (type ? ' ' + type : '');
     }
 
     function generateNextProjectId() {
@@ -2521,41 +1741,35 @@
       );
 
       let nextNumber = 1;
-      while (usedIds.has(String(nextNumber))) {
-        nextNumber += 1;
-      }
-
+      while (usedIds.has(String(nextNumber))) nextNumber += 1;
       return String(nextNumber);
     }
 
     function getFormSnapshot() {
-      const lang = state.previewLang;
-      const title = lang === 'zh'
-        ? (el.titleZh.value.trim() || el.titleEn.value.trim())
-        : (el.titleEn.value.trim() || el.titleZh.value.trim());
-      const description = lang === 'zh'
-        ? (el.descriptionZh.value.trim() || el.descriptionEn.value.trim())
-        : (el.descriptionEn.value.trim() || el.descriptionZh.value.trim());
+      const titleZh = el.titleZh.value.trim();
+      const titleEn = el.titleEn.value.trim();
+      const descriptionZh = el.descriptionZh.value.trim();
+      const descriptionEn = el.descriptionEn.value.trim();
+      const title = state.previewLang === 'zh' ? (titleZh || titleEn) : (titleEn || titleZh);
+      const description = state.previewLang === 'zh' ? (descriptionZh || descriptionEn) : (descriptionEn || descriptionZh);
 
       return {
         id: getProjectId(),
         category: el.category.value,
         order: el.order.value.trim(),
         title,
-        titleZh: el.titleZh.value.trim(),
-        titleEn: el.titleEn.value.trim(),
+        titleZh,
+        titleEn,
         description,
-        descriptionZh: el.descriptionZh.value.trim(),
-        descriptionEn: el.descriptionEn.value.trim(),
+        descriptionZh,
+        descriptionEn,
         year: getProjectYear(),
-        tools: splitTools(el.tools.value.trim())
+        tools: splitTools(el.tools.value)
       };
     }
 
     function getPreviewCoverSrc() {
-      if (state.selectedCoverPreview) return state.selectedCoverPreview;
-      if (state.currentCover) return state.currentCover;
-      return '';
+      return state.selectedCoverPreview || state.currentCover || '';
     }
 
     function getPreviewGallerySrcs() {
@@ -2563,72 +1777,77 @@
       return state.currentGallery;
     }
 
-    function renderCategoryTabs() {
-      const categories = ['All', 'VIDEO', 'DESIGN', 'DEV', 'PHOTO'];
-
-      el.categoryTabs.innerHTML = categories.map(cat => `
-        <button
-          class="category-tab${state.categoryFilter === cat ? ' active' : ''}"
-          type="button"
-          data-category-filter="${cat}"
-        >${escapeHtml(CATEGORY_LABELS_ZH[cat] || cat)}</button>
-      `).join('');
+    function getDetailImages() {
+      const images = [];
+      const cover = getPreviewCoverSrc();
+      if (cover) images.push(cover);
+      getPreviewGallerySrcs().forEach((src) => {
+        if (src && !images.includes(src)) images.push(src);
+      });
+      return images;
     }
 
-    function renderPreviewMeta(data) {
-      const galleryCount = getPreviewGallerySrcs().length;
-      const selectedYear = String(data.year || getCurrentYear());
-      const yearOptions = getAvailableYears(selectedYear).map(year => `
-        <option value="${year}"${selectedYear === year ? ' selected' : ''}>${year}</option>
-      `).join('');
+    function clearFieldError(input) {
+      if (!input) return;
+      input.classList.remove('required-error');
+      if (input.dataset.defaultPlaceholder !== undefined) {
+        input.setAttribute('placeholder', input.dataset.defaultPlaceholder);
+      }
+    }
 
-      el.previewMeta.innerHTML = `
-        <div class="preview-meta-field">
-          <label for="${previewIdInputId}">作品 ID</label>
-          <input id="${previewIdInputId}" class="preview-meta-input" value="${escapeHtml(data.id || '')}" placeholder="project-id" autocomplete="off" />
-        </div>
+    function markFieldError(input) {
+      if (!input) return null;
+      if (input.dataset.defaultPlaceholder === undefined) {
+        input.dataset.defaultPlaceholder = input.getAttribute('placeholder') || '';
+      }
+      input.classList.add('required-error');
+      if (!String(input.value || '').trim()) {
+        input.value = '';
+        input.setAttribute('placeholder', '⚠ 请填写该字段');
+      }
+      return input;
+    }
 
-        <div class="preview-meta-field">
-          <label for="${previewYearSelectId}">年份</label>
-          <select id="${previewYearSelectId}" class="preview-meta-select">${yearOptions}</select>
-        </div>
+    function clearAllValidation() {
+      [el.projectId, el.titleZh, el.titleEn, el.descriptionZh, el.descriptionEn].forEach(clearFieldError);
+      el.cover.classList.remove('required-error');
+      el.gallery.classList.remove('required-error');
+    }
 
-        <div class="preview-meta-field">
-          <label>排序</label>
-          <input class="preview-meta-input" value="${escapeHtml(data.order || '-')}" readonly tabindex="-1" />
-        </div>
+    function validateRequiredFields() {
+      clearAllValidation();
+      const invalidItems = [];
 
-        <div class="preview-meta-field">
-          <label>详情图数量</label>
-          <input class="preview-meta-input readonly-muted" value="${String(galleryCount || 0)}" disabled tabindex="-1" />
-        </div>
-      `;
+      if (!getProjectId()) invalidItems.push(markFieldError(el.projectId));
+      if (!el.titleZh.value.trim()) invalidItems.push(markFieldError(el.titleZh));
+      if (!el.titleEn.value.trim()) invalidItems.push(markFieldError(el.titleEn));
+      if (!el.descriptionZh.value.trim()) invalidItems.push(markFieldError(el.descriptionZh));
+      if (!el.descriptionEn.value.trim()) invalidItems.push(markFieldError(el.descriptionEn));
+      if (!state.selectedCoverFile && !state.currentCover) {
+        el.cover.classList.add('required-error');
+        invalidItems.push(el.cover);
+      }
+      if (state.selectedGalleryFiles.length === 0 && state.currentGallery.length === 0) {
+        el.gallery.classList.add('required-error');
+        invalidItems.push(el.gallery);
+      }
 
-      const idInput = getPreviewIdInput();
-      const yearSelect = getPreviewYearSelect();
+      return invalidItems.filter(Boolean);
+    }
 
-      idInput.addEventListener('input', () => {
-        clearFieldError(idInput);
-        const cleaned = sanitizeIdInput(idInput.value);
-        if (idInput.value !== cleaned) idInput.value = cleaned;
-        renderProjectList();
-      });
-
-      idInput.addEventListener('change', () => {
-        if (!idInput.value.trim()) state.hasDraftCard = true;
-        renderProjectList();
-      });
-
-      yearSelect.addEventListener('change', () => {
-        renderPreview();
-        renderProjectList();
-      });
+    function renderCategoryTabs() {
+      const categories = ['All', 'VIDEO', 'DESIGN', 'DEV', 'PHOTO'];
+      el.categoryTabs.innerHTML = categories.map((cat) => (
+        '<button class="category-tab' + (state.categoryFilter === cat ? ' active' : '') + '" type="button" data-category-filter="' + cat + '">' +
+        escapeHtml(CATEGORY_LABELS_ZH[cat] || cat) +
+        '</button>'
+      )).join('');
     }
 
     function renderPreview() {
       const data = getFormSnapshot();
       const coverSrc = getPreviewCoverSrc();
-      const tags = data.tools.length > 0 ? data.tools : ['Photoshop', 'AI'];
+      const tags = getDisplayTags(data.category, data.tools);
       const badge = '<span class="site-category-badge">' + escapeHtml(categoryLabel(data.category)) + '</span>';
 
       if (coverSrc) {
@@ -2641,44 +1860,146 @@
       el.previewDesc.textContent = data.description || (state.previewLang === 'zh'
         ? '填写右侧内容后，这里会预览作品卡片的大致信息。'
         : 'Fill in the form to preview the project card.');
-
-      el.previewTags.innerHTML = tags
-        .slice(0, 4)
-        .map(tag => '<span class="site-preview-tag">#' + escapeHtml(tag) + '</span>')
-        .join('');
+      el.previewTags.innerHTML = tags.map((tag) => '<span class="site-preview-tag">' + escapeHtml(tag) + '</span>').join('');
 
       el.previewZhBtn.classList.toggle('active', state.previewLang === 'zh');
       el.previewEnBtn.classList.toggle('active', state.previewLang === 'en');
 
-      renderPreviewMeta(data);
       renderDetailPreview(false);
     }
 
-    function getDetailImages() {
-      const cover = getPreviewCoverSrc();
-      const gallery = getPreviewGallerySrcs();
-      const images = [];
+    function renderFileLists() {
+      const coverParts = [];
 
-      if (cover) images.push(cover);
+      if (state.currentCover) {
+        coverParts.push(
+          '<div class="file-thumb existing">' +
+            '<img src="' + state.currentCover + '" alt="当前封面预览">' +
+            '<button class="file-remove" type="button" title="移除当前封面" data-remove-current-cover="1">×</button>' +
+            '<div class="file-name">当前：' + escapeHtml(extractFilename(state.currentCover)) + '</div>' +
+          '</div>'
+        );
+      }
 
-      gallery.forEach((src) => {
-        if (src && !images.includes(src)) images.push(src);
+      if (state.selectedCoverFile) {
+        coverParts.push(
+          '<div class="file-thumb pending">' +
+            '<img src="' + state.selectedCoverPreview + '" alt="新封面预览">' +
+            '<button class="file-remove" type="button" title="移除新封面" data-remove-cover="1">×</button>' +
+            '<div class="file-name">已选：' + escapeHtml(state.selectedCoverFile.name) + '</div>' +
+          '</div>'
+        );
+      }
+
+      el.coverFileList.innerHTML = coverParts.length ? coverParts.join('') : '<div class="file-placeholder">暂无封面图</div>';
+
+      const currentGalleryCount = state.currentGallery.length;
+      const pendingGalleryCount = state.selectedGalleryFiles.length;
+      const displayCount = pendingGalleryCount > 0 ? pendingGalleryCount : currentGalleryCount;
+      el.galleryLabel.textContent = displayCount > 0 ? ('详情图（' + displayCount + '张）') : '详情图';
+
+      const galleryParts = [];
+
+      if (pendingGalleryCount > 0) {
+        state.selectedGalleryFiles.forEach((file, index) => {
+          galleryParts.push(
+            '<div class="file-thumb pending">' +
+              '<img src="' + state.selectedGalleryPreviews[index] + '" alt="详情图预览">' +
+              '<button class="file-remove" type="button" title="移除详情图" data-remove-gallery="' + index + '">×</button>' +
+              '<div class="file-name">已选：' + escapeHtml(file.name) + '</div>' +
+            '</div>'
+          );
+        });
+      } else {
+        state.currentGallery.forEach((path, index) => {
+          galleryParts.push(
+            '<div class="file-thumb existing">' +
+              '<img src="' + path + '" alt="当前详情图预览">' +
+              '<button class="file-remove" type="button" title="移除当前详情图" data-remove-current-gallery="' + index + '">×</button>' +
+              '<div class="file-name">当前 ' + (index + 1) + '：' + escapeHtml(extractFilename(path)) + '</div>' +
+            '</div>'
+          );
+        });
+      }
+
+      el.galleryFileList.innerHTML = galleryParts.length ? galleryParts.join('') : '<div class="file-placeholder">暂无详情图</div>';
+    }
+
+    function buildDraftCard() {
+      const data = getFormSnapshot();
+      const thumb = getPreviewCoverSrc() ? '<img src="' + getPreviewCoverSrc() + '" alt="草稿封面">' : 'NEW';
+      const cardTags = getDisplayTags(data.category, data.tools);
+      return (
+        '<div class="project-card draft active" data-select-draft="1">' +
+          '<div class="thumb">' + thumb + '</div>' +
+          '<div class="project-main">' +
+            '<div class="project-title">' + escapeHtml(data.titleZh || data.titleEn || '未命名作品') + '</div>' +
+            '<div class="project-meta">' +
+              cardTags.map((tag) => '<span class="meta-pill">' + escapeHtml(tag) + '</span>').join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="project-actions">' +
+            '<button class="icon-btn" type="button" title="编辑" data-select-draft="1">✎</button>' +
+            '<button class="icon-btn danger" type="button" title="删除" data-delete-draft="1">' + getTrashIconSvg() + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderProjectList() {
+      const keyword = el.searchInput.value.trim().toLowerCase();
+      const filtered = state.projects
+        .filter((item) => {
+          const label = CATEGORY_LABELS_ZH[item.category] || item.category || '';
+          const text = [item.id, item.titleZh, item.titleEn, item.category, label, item.year].join(' ').toLowerCase();
+          const matchKeyword = !keyword || text.includes(keyword);
+          const matchCategory = state.categoryFilter === 'All' || item.category === state.categoryFilter;
+          return matchKeyword && matchCategory;
+        })
+        .sort((a, b) => {
+          const orderA = Number(a.order || 9999);
+          const orderB = Number(b.order || 9999);
+          if (orderA !== orderB) return orderA - orderB;
+          return String(a.id || '').localeCompare(String(b.id || ''));
+        });
+
+      el.projectCount.textContent = filtered.length + ' 个作品';
+
+      const parts = [];
+      if (state.hasDraftCard && !state.editingId) parts.push(buildDraftCard());
+
+      filtered.forEach((item) => {
+        const isActive = state.editingId === item.id;
+        const thumb = item.cover
+          ? '<img src="' + item.cover + '" alt="' + escapeHtml(item.titleZh || item.titleEn || item.id) + '">'
+          : '封面';
+
+        const cardTags = getDisplayTags(item.category, item.tools);
+        parts.push(
+          '<div class="project-card' + (isActive ? ' active' : '') + '" data-select-id="' + escapeHtml(item.id) + '">' +
+            '<div class="thumb">' + thumb + '</div>' +
+            '<div class="project-main">' +
+              '<div class="project-title">' + escapeHtml(item.titleZh || item.titleEn || item.id) + '</div>' +
+              '<div class="project-meta">' +
+                cardTags.map((tag) => '<span class="meta-pill">' + escapeHtml(tag) + '</span>').join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="project-actions">' +
+              '<button class="icon-btn" type="button" title="编辑" data-edit-id="' + escapeHtml(item.id) + '">✎</button>' +
+              '<button class="icon-btn danger" type="button" title="删除" data-delete-id="' + escapeHtml(item.id) + '">' + getTrashIconSvg() + '</button>' +
+            '</div>' +
+          '</div>'
+        );
       });
 
-      return images;
-    }
-
-    function goDetailImage(step) {
-      const images = getDetailImages();
-      if (!images.length) return;
-      state.detailIndex = (state.detailIndex + step + images.length) % images.length;
-      renderDetailPreview(false);
+      el.projectList.innerHTML = parts.length ? parts.join('') : '<div class="count">没有找到匹配作品</div>';
     }
 
     function renderDetailPreview(openModal) {
       const data = getFormSnapshot();
       const images = getDetailImages();
-      const tags = data.tools.length > 0 ? data.tools : [];
+      const tags = getDisplayTags(data.category, data.tools);
+
       if (state.detailIndex >= images.length) state.detailIndex = 0;
       if (state.detailIndex < 0) state.detailIndex = 0;
 
@@ -2696,192 +2017,38 @@
         const count = images.length > 1
           ? '<div class="detail-slide-count">' + (state.detailIndex + 1) + ' / ' + images.length + '</div>'
           : '';
-
         el.detailHero.innerHTML = '<img src="' + currentImage + '" alt="详情封面">' + controls + dots + count;
       } else {
         el.detailHero.innerHTML = '<div class="detail-empty">' + (state.previewLang === 'zh' ? '详情封面预览' : 'Project Detail Preview') + '</div>';
       }
 
-      el.detailTopMeta.innerHTML = [
-        categoryLabel(data.category),
-        data.year || (state.previewLang === 'zh' ? '年份' : 'Year')
-      ].map(item => '<span class="pill">' + escapeHtml(item) + '</span>').join('');
-
+      el.detailTopMeta.innerHTML = [categoryLabel(data.category), data.year || getCurrentYear()]
+        .map((item) => '<span class="pill">' + escapeHtml(item) + '</span>')
+        .join('');
       el.detailTitle.textContent = data.title || (state.previewLang === 'zh' ? '未填写标题' : 'Untitled Project');
       el.detailDesc.textContent = data.description || (state.previewLang === 'zh'
         ? '填写右侧内容后，这里会预览详情页的大致信息。'
         : 'Fill in the form to preview the project detail page.');
-
       el.detailIntentMain.textContent = state.previewLang === 'zh'
         ? '围绕项目核心卖点与视觉表达，进行页面信息与图像内容的整合。'
         : 'Build the project page around the key selling points and visual expression.';
-
       el.detailIntentSub.textContent = data.description || (state.previewLang === 'zh'
         ? '这里会根据右侧描述内容进行预览。'
         : 'This section reflects the project description preview.');
-
       el.detailRoleMain.textContent = state.previewLang === 'zh'
         ? '视觉设计 / 内容整理'
         : 'Visual Design / Content Organization';
-
-      el.detailRoleSub.textContent = tags.length > 0
-        ? tags.join(' / ')
-        : (state.previewLang === 'zh' ? 'Photoshop / Blender / AI' : 'Photoshop / Blender / AI');
-
-      el.detailTagList.innerHTML = (tags.length > 0 ? tags : ['Photoshop', 'AI'])
-        .map(tag => '<span class="detail-tag">' + escapeHtml(tag) + '</span>')
-        .join('');
+      el.detailRoleSub.textContent = tags.join(' / ');
+      el.detailTagList.innerHTML = tags.map((tag) => '<span class="detail-tag">' + escapeHtml(tag) + '</span>').join('');
 
       if (openModal) el.detailModal.classList.add('open');
     }
 
-    function renderFileLists() {
-      const coverParts = [];
-
-      if (state.currentCover) {
-        coverParts.push(
-          '<div class="file-chip existing">' +
-          '<span>当前封面：' + escapeHtml(extractFilename(state.currentCover)) + '</span>' +
-          '<button type="button" title="移除当前封面" data-remove-current-cover="1">×</button>' +
-          '<img class="chip-preview" src="' + state.currentCover + '" alt="当前封面预览">' +
-          '</div>'
-        );
-      }
-
-      if (state.selectedCoverFile) {
-        coverParts.push(
-          '<div class="file-chip pending">' +
-          '<span>已选择：' + escapeHtml(state.selectedCoverFile.name) + '</span>' +
-          '<button type="button" data-remove-cover="1">×</button>' +
-          '<img class="chip-preview" src="' + state.selectedCoverPreview + '" alt="封面预览">' +
-          '</div>'
-        );
-      }
-
-      el.coverFileList.innerHTML = coverParts.length ? coverParts.join('') : '<div class="file-placeholder">封面图预留区域</div>';
-
-      const currentGalleryCount = state.currentGallery.length;
-      const pendingGalleryCount = state.selectedGalleryFiles.length;
-      const displayCount = pendingGalleryCount > 0 ? pendingGalleryCount : currentGalleryCount;
-
-      el.galleryLabel.textContent = displayCount > 0 ? ('详情图（' + displayCount + '张）') : '详情图';
-
-      const galleryParts = [];
-
-      if (pendingGalleryCount > 0) {
-        state.selectedGalleryFiles.forEach((file, index) => {
-          const previewSrc = state.selectedGalleryPreviews[index];
-          galleryParts.push(
-            '<div class="file-chip pending">' +
-            '<span>已选择：' + escapeHtml(file.name) + '</span>' +
-            '<button type="button" data-remove-gallery="' + index + '">×</button>' +
-            '<img class="chip-preview" src="' + previewSrc + '" alt="详情图预览">' +
-            '</div>'
-          );
-        });
-      } else if (currentGalleryCount > 0) {
-        state.currentGallery.forEach((path, index) => {
-          galleryParts.push(
-            '<div class="file-chip existing">' +
-            '<span>当前详情图 ' + (index + 1) + '：' + escapeHtml(extractFilename(path)) + '</span>' +
-            '<button type="button" title="移除当前详情图" data-remove-current-gallery="' + index + '">×</button>' +
-            '<img class="chip-preview" src="' + path + '" alt="当前详情图预览">' +
-            '</div>'
-          );
-        });
-      }
-
-      el.galleryFileList.innerHTML = galleryParts.length ? galleryParts.join('') : '<div class="file-placeholder">详情图预留区域</div>';
-    }
-
-    function buildDraftCard() {
-      const data = getFormSnapshot();
-      return `
-        <div class="project-card draft active" data-select-draft="1">
-          <div class="thumb">NEW</div>
-          <div class="project-main">
-            <div class="project-title">${escapeHtml(data.titleZh || data.titleEn || '未命名作品')}</div>
-            <div class="project-meta">
-              <span class="meta-pill">#${escapeHtml(data.id || 'new-project')}</span>
-              <span class="meta-pill">${escapeHtml(categoryLabel(data.category, 'zh'))}</span>
-              <span class="meta-pill">${escapeHtml(data.year || '2026')}</span>
-            </div>
-            <div class="card-buttons">
-              <button class="mini" type="button" data-select-draft="1">编辑</button>
-              <button class="mini danger" type="button" data-delete-draft="1">删除</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProjectList() {
-      const keyword = el.searchInput.value.trim().toLowerCase();
-
-      const filtered = state.projects
-        .filter((item) => {
-          const label = CATEGORY_LABELS_ZH[item.category] || item.category || '';
-          const text = [
-            item.id,
-            item.titleZh,
-            item.titleEn,
-            item.category,
-            label,
-            item.year
-          ].join(' ').toLowerCase();
-
-          const matchKeyword = !keyword || text.includes(keyword);
-          const matchCategory = state.categoryFilter === 'All' || item.category === state.categoryFilter;
-
-          return matchKeyword && matchCategory;
-        })
-        .sort((a, b) => {
-          const orderA = Number(a.order || 9999);
-          const orderB = Number(b.order || 9999);
-          if (orderA !== orderB) return orderA - orderB;
-          return String(a.id || '').localeCompare(String(b.id || ''));
-        });
-
-      el.projectCount.textContent = filtered.length + ' 个作品';
-
-      const parts = [];
-
-      if (state.hasDraftCard && !state.editingId) {
-        parts.push(buildDraftCard());
-      }
-
-      if (filtered.length === 0 && parts.length === 0) {
-        el.projectList.innerHTML = '<div class="count">没有找到匹配作品</div>';
-        return;
-      }
-
-      parts.push(...filtered.map((item) => {
-        const activeClass = state.editingId === item.id ? ' active' : '';
-        const thumb = item.cover
-          ? '<img src="' + item.cover + '" alt="' + escapeHtml(item.titleZh || item.titleEn || item.id) + '">'
-          : '封面';
-
-        return `
-          <div class="project-card${activeClass}" data-select-id="${escapeHtml(item.id)}">
-            <div class="thumb">${thumb}</div>
-            <div class="project-main">
-              <div class="project-title">${escapeHtml(item.titleZh || item.titleEn || item.id)}</div>
-              <div class="project-meta">
-                <span class="meta-pill">#${escapeHtml(item.id)}</span>
-                <span class="meta-pill">${escapeHtml(CATEGORY_LABELS_ZH[item.category] || item.category || '-')}</span>
-                <span class="meta-pill">${escapeHtml(item.year || '-')}</span>
-                <span class="meta-pill">Order ${escapeHtml(item.order || '-')}</span>
-              </div>
-              <div class="card-buttons">
-                <button class="mini" type="button" data-edit-id="${escapeHtml(item.id)}">编辑</button>
-                <button class="mini danger" type="button" data-delete-id="${escapeHtml(item.id)}">删除</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }));
-
-      el.projectList.innerHTML = parts.join('');
+    function goDetailImage(step) {
+      const images = getDetailImages();
+      if (!images.length) return;
+      state.detailIndex = (state.detailIndex + step + images.length) % images.length;
+      renderDetailPreview(false);
     }
 
     function setEditingMode(project) {
@@ -2905,16 +2072,12 @@
         el.descriptionZh.value = project.descriptionZh || '';
         el.descriptionEn.value = project.descriptionEn || '';
         el.tools.value = project.tools || '';
-
-        el.formTitle.textContent = '编辑作品';
-        el.editingBadge.textContent = '正在编辑：' + project.id;
-        el.deleteBtn.disabled = false;
-
-        renderFileLists();
-        renderPreview();
-
         setProjectId(project.id || '');
         setProjectYear(project.year || getCurrentYear());
+
+        el.formTitle.textContent = '文案区 / 编辑作品';
+        el.editingBadge.textContent = '正在编辑：' + project.id;
+        el.deleteBtn.disabled = false;
       } else {
         state.editingId = '';
         state.currentCover = '';
@@ -2928,26 +2091,21 @@
         el.category.value = 'DESIGN';
         el.order.value = '';
         el.tools.value = '';
+        setProjectId(generateNextProjectId());
+        setProjectYear(getCurrentYear());
 
-        el.formTitle.textContent = '新增作品';
+        el.formTitle.textContent = '文案区 / 新增作品';
         el.editingBadge.textContent = '未选择作品';
         el.deleteBtn.disabled = true;
-
-        const autoProjectId = generateNextProjectId();
-        const autoYear = getCurrentYear();
-
-        renderFileLists();
-        renderPreview();
-
-        setProjectId(autoProjectId);
-        setProjectYear(autoYear);
       }
 
+      renderFileLists();
+      renderPreview();
       renderProjectList();
     }
 
     function loadProjectById(id) {
-      const project = state.projects.find(item => item.id === id);
+      const project = state.projects.find((item) => item.id === id);
       if (!project) return;
       setEditingMode(project);
       setStatus('');
@@ -2957,86 +2115,12 @@
       try {
         const res = await fetch('/api/projects');
         const data = await res.json();
-
         if (!data.ok) throw new Error(data.message || '读取失败');
-
         state.projects = Array.isArray(data.projects) ? data.projects : [];
         renderProjectList();
       } catch (error) {
         setStatus(error.message || '读取作品失败', 'err');
       }
-    }
-
-    function setDefaultPlaceholder(input) {
-      if (!input) return;
-      if (!input.dataset.defaultPlaceholder) {
-        input.dataset.defaultPlaceholder = input.getAttribute('placeholder') || '';
-      }
-    }
-
-    function markFieldError(input) {
-      if (!input) return null;
-      setDefaultPlaceholder(input);
-      input.classList.add('required-error');
-      if (!String(input.value || '').trim()) {
-        input.value = '';
-        input.setAttribute('placeholder', '⚠ 请填写该字段');
-      }
-      return input;
-    }
-
-    function clearFieldError(input) {
-      if (!input) return;
-      input.classList.remove('required-error');
-      if (input.dataset.defaultPlaceholder !== undefined) {
-        input.setAttribute('placeholder', input.dataset.defaultPlaceholder);
-      }
-    }
-
-    function markFileError(input, listEl) {
-      if (input) input.classList.add('required-error');
-      return input;
-    }
-
-    function clearFileError(input, listEl) {
-      if (input) input.classList.remove('required-error');
-      renderFileLists();
-    }
-
-    function clearAllValidation() {
-      [
-        getPreviewIdInput(),
-        el.titleZh,
-        el.titleEn,
-        el.descriptionZh,
-        el.descriptionEn
-      ].forEach(clearFieldError);
-
-      el.cover.classList.remove('required-error');
-      el.gallery.classList.remove('required-error');
-      el.coverFileList.classList.remove('required-error');
-      el.galleryFileList.classList.remove('required-error');
-    }
-
-    function validateRequiredFields() {
-      clearAllValidation();
-
-      const invalidItems = [];
-      const idInput = getPreviewIdInput();
-
-      if (!sanitizeIdInput(getProjectId())) invalidItems.push(markFieldError(idInput));
-      if (!el.titleZh.value.trim()) invalidItems.push(markFieldError(el.titleZh));
-      if (!el.titleEn.value.trim()) invalidItems.push(markFieldError(el.titleEn));
-      if (!el.descriptionZh.value.trim()) invalidItems.push(markFieldError(el.descriptionZh));
-      if (!el.descriptionEn.value.trim()) invalidItems.push(markFieldError(el.descriptionEn));
-
-      const hasCover = Boolean(state.selectedCoverFile || state.currentCover);
-      const hasGallery = state.selectedGalleryFiles.length > 0 || state.currentGallery.length > 0;
-
-      if (!hasCover) invalidItems.push(markFileError(el.cover, el.coverFileList));
-      if (!hasGallery) invalidItems.push(markFileError(el.gallery, el.galleryFileList));
-
-      return invalidItems.filter(Boolean);
     }
 
     async function saveProject(event) {
@@ -3054,7 +2138,7 @@
         setStatus('正在保存...');
         el.saveBtn.disabled = true;
 
-        const id = sanitizeIdInput(getProjectId());
+        const id = getProjectId();
         setProjectId(id);
 
         const fd = new FormData();
@@ -3066,7 +2150,7 @@
         fd.append('descriptionZh', el.descriptionZh.value.trim());
         fd.append('descriptionEn', el.descriptionEn.value.trim());
         fd.append('year', getProjectYear());
-        fd.append('tools', el.tools.value.trim());
+        fd.append('tools', normalizeTools(el.tools.value));
         fd.append('existingCover', state.currentCover || '');
         fd.append('existingGallery', state.currentGallery.join('|'));
         fd.append('currentCover', state.currentCover || '');
@@ -3074,21 +2158,18 @@
         fd.append('removeCover', state.currentCover ? '0' : '1');
 
         if (state.selectedCoverFile) fd.append('cover', state.selectedCoverFile);
-        state.selectedGalleryFiles.forEach(file => fd.append('gallery', file));
+        state.selectedGalleryFiles.forEach((file) => fd.append('gallery', file));
 
         const res = await fetch('/api/projects', { method: 'POST', body: fd });
         const data = await res.json();
-
         if (!data.ok) throw new Error(data.message || '保存失败');
 
         setStatus('保存成功', 'ok');
-
         state.hasDraftCard = false;
-
         await fetchProjects();
 
         const savedId = data.id || id;
-        const savedProject = state.projects.find(item => item.id === savedId);
+        const savedProject = state.projects.find((item) => item.id === savedId);
         setEditingMode(savedProject || null);
       } catch (error) {
         setStatus(error.message || '保存失败', 'err');
@@ -3106,7 +2187,6 @@
         setStatus('正在删除...');
         const res = await fetch('/api/projects/' + encodeURIComponent(id), { method: 'DELETE' });
         const data = await res.json();
-
         if (!data.ok) throw new Error(data.message || '删除失败');
 
         setStatus('删除成功', 'ok');
@@ -3117,33 +2197,8 @@
       }
     }
 
-    function sanitizeIdInput(value) {
-      return String(value || '')
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9-]/g, '-')
-        .replace(/-+/g, '-')
-        .replace(/^-|-$/g, '');
-    }
-
-
-    function normalizeEnglishPlaceholder(text) {
-      return String(text || '').trim();
-    }
-
-    function setTranslateStatus(statusEl, message, type = '') {
-      if (!statusEl) return;
-      statusEl.textContent = message || '';
-      statusEl.className = 'translate-status' + (type ? ' ' + type : '');
-    }
-
-    function clearTranslateStatusForInput(input) {
-      if (input === el.titleZh || input === el.titleEn) setTranslateStatus(el.titleTranslateStatus, '');
-      if (input === el.descriptionZh || input === el.descriptionEn) setTranslateStatus(el.descTranslateStatus, '');
-    }
-
     async function translateField({ sourceInput, targetInput, button, field, emptyMessage, statusEl }) {
-      const source = normalizeEnglishPlaceholder(sourceInput.value);
+      const source = sourceInput.value.trim();
       if (!source) {
         markFieldError(sourceInput);
         setTranslateStatus(statusEl, emptyMessage, 'err');
@@ -3160,19 +2215,13 @@
         const res = await fetch('/api/translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: source,
-            field,
-            target: 'en'
-          })
+          body: JSON.stringify({ text: source, field, target: 'en' })
         });
 
         const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.message || '翻译失败');
-        }
+        if (!res.ok || !data.ok) throw new Error(data.message || '翻译失败');
 
-        targetInput.value = normalizeEnglishPlaceholder(data.text);
+        targetInput.value = String(data.text || '').trim();
         if (!state.editingId) state.hasDraftCard = true;
         clearFieldError(targetInput);
         renderPreview();
@@ -3185,6 +2234,15 @@
         button.disabled = false;
         button.textContent = '译';
       }
+    }
+
+    function updateDraftFromInput(input) {
+      clearFieldError(input);
+      if (input === el.titleZh || input === el.titleEn) setTranslateStatus(el.titleTranslateStatus, '');
+      if (input === el.descriptionZh || input === el.descriptionEn) setTranslateStatus(el.descTranslateStatus, '');
+      if (!state.editingId) state.hasDraftCard = true;
+      renderPreview();
+      renderProjectList();
     }
 
     el.translateTitleBtn.addEventListener('click', () => {
@@ -3209,23 +2267,16 @@
       });
     });
 
-    [el.category, el.order, el.titleZh, el.titleEn, el.descriptionZh, el.descriptionEn, el.tools]
-      .forEach(input => {
-        input.addEventListener('input', () => {
-          clearFieldError(input);
-          clearTranslateStatusForInput(input);
-          if (!state.editingId) state.hasDraftCard = true;
-          renderPreview();
-          renderProjectList();
-        });
-        input.addEventListener('change', () => {
-          clearFieldError(input);
-          clearTranslateStatusForInput(input);
-          if (!state.editingId) state.hasDraftCard = true;
-          renderPreview();
-          renderProjectList();
-        });
+    [el.category, el.order, el.projectId, el.titleZh, el.titleEn, el.descriptionZh, el.descriptionEn, el.tools].forEach((input) => {
+      input.addEventListener('input', () => {
+        if (input === el.projectId) {
+          const cleaned = sanitizeIdInput(input.value);
+          if (input.value !== cleaned) input.value = cleaned;
+        }
+        updateDraftFromInput(input);
       });
+      input.addEventListener('change', () => updateDraftFromInput(input));
+    });
 
     el.previewZhBtn.addEventListener('click', () => {
       state.previewLang = 'zh';
@@ -3248,9 +2299,7 @@
     });
 
     el.detailModal.addEventListener('click', (event) => {
-      if (event.target === el.detailModal) {
-        el.detailModal.classList.remove('open');
-      }
+      if (event.target === el.detailModal) el.detailModal.classList.remove('open');
     });
 
     el.detailHero.addEventListener('click', (event) => {
@@ -3269,34 +2318,20 @@
 
     document.addEventListener('keydown', (event) => {
       if (!el.detailModal.classList.contains('open')) return;
-
-      if (event.key === 'Escape') {
-        el.detailModal.classList.remove('open');
-        return;
-      }
-
-      if (event.key === 'ArrowLeft') {
-        goDetailImage(-1);
-        return;
-      }
-
-      if (event.key === 'ArrowRight') {
-        goDetailImage(1);
-      }
+      if (event.key === 'Escape') el.detailModal.classList.remove('open');
+      if (event.key === 'ArrowLeft') goDetailImage(-1);
+      if (event.key === 'ArrowRight') goDetailImage(1);
     });
 
     el.cover.addEventListener('change', () => {
       const file = el.cover.files && el.cover.files[0];
       if (!file) return;
-
       if (state.selectedCoverPreview) URL.revokeObjectURL(state.selectedCoverPreview);
-
       state.hasDraftCard = !state.editingId;
       state.selectedCoverFile = file;
       state.selectedCoverPreview = URL.createObjectURL(file);
-
       renderFileLists();
-      clearFileError(el.cover, el.coverFileList);
+      clearFieldError(el.cover);
       renderPreview();
       renderProjectList();
       el.cover.value = '';
@@ -3305,24 +2340,20 @@
     el.gallery.addEventListener('change', () => {
       const files = Array.from(el.gallery.files || []);
       if (!files.length) return;
-
-      state.selectedGalleryPreviews.forEach(url => URL.revokeObjectURL(url));
-
+      state.selectedGalleryPreviews.forEach((url) => URL.revokeObjectURL(url));
       state.hasDraftCard = !state.editingId;
       state.selectedGalleryFiles = files;
-      state.selectedGalleryPreviews = files.map(file => URL.createObjectURL(file));
+      state.selectedGalleryPreviews = files.map((file) => URL.createObjectURL(file));
       state.detailIndex = 0;
-
       renderFileLists();
-      clearFileError(el.gallery, el.galleryFileList);
+      clearFieldError(el.gallery);
       renderPreview();
       renderProjectList();
       el.gallery.value = '';
     });
 
-    el.coverFileList.addEventListener('click', (e) => {
-      const currentBtn = e.target.closest('[data-remove-current-cover]');
-      if (currentBtn) {
+    el.coverFileList.addEventListener('click', (event) => {
+      if (event.target.closest('[data-remove-current-cover]')) {
         state.currentCover = '';
         renderFileLists();
         renderPreview();
@@ -3330,20 +2361,17 @@
         return;
       }
 
-      const btn = e.target.closest('[data-remove-cover]');
-      if (!btn) return;
-
+      if (!event.target.closest('[data-remove-cover]')) return;
       if (state.selectedCoverPreview) URL.revokeObjectURL(state.selectedCoverPreview);
       state.selectedCoverFile = null;
       state.selectedCoverPreview = '';
-
       renderFileLists();
       renderPreview();
       renderProjectList();
     });
 
-    el.galleryFileList.addEventListener('click', (e) => {
-      const currentBtn = e.target.closest('[data-remove-current-gallery]');
+    el.galleryFileList.addEventListener('click', (event) => {
+      const currentBtn = event.target.closest('[data-remove-current-gallery]');
       if (currentBtn) {
         const currentIndex = Number(currentBtn.getAttribute('data-remove-current-gallery'));
         state.currentGallery.splice(currentIndex, 1);
@@ -3354,59 +2382,16 @@
         return;
       }
 
-      const btn = e.target.closest('[data-remove-gallery]');
+      const btn = event.target.closest('[data-remove-gallery]');
       if (!btn) return;
-
       const index = Number(btn.getAttribute('data-remove-gallery'));
-
-      if (state.selectedGalleryPreviews[index]) {
-        URL.revokeObjectURL(state.selectedGalleryPreviews[index]);
-      }
-
+      if (state.selectedGalleryPreviews[index]) URL.revokeObjectURL(state.selectedGalleryPreviews[index]);
       state.selectedGalleryFiles.splice(index, 1);
       state.selectedGalleryPreviews.splice(index, 1);
       state.detailIndex = 0;
-
       renderFileLists();
       renderPreview();
       renderProjectList();
-    });
-
-    function updateFloatingChipPreview(chip) {
-      const preview = chip && chip.querySelector ? chip.querySelector('.chip-preview') : null;
-      if (!preview) return;
-
-      const rect = chip.getBoundingClientRect();
-      const previewWidth = 168;
-      const previewHeight = 126;
-      const margin = 12;
-
-      let left = rect.left;
-      if (left + previewWidth > window.innerWidth - margin) {
-        left = window.innerWidth - previewWidth - margin;
-      }
-      if (left < margin) left = margin;
-
-      let top = rect.top - previewHeight - 8;
-      if (top < margin) top = rect.bottom + 8;
-      if (top + previewHeight > window.innerHeight - margin) {
-        top = window.innerHeight - previewHeight - margin;
-      }
-
-      preview.style.left = left + 'px';
-      preview.style.top = top + 'px';
-    }
-
-    document.addEventListener('mouseover', (event) => {
-      const chip = event.target.closest('.file-chip');
-      if (!chip) return;
-      updateFloatingChipPreview(chip);
-    });
-
-    document.addEventListener('mousemove', (event) => {
-      const chip = event.target.closest('.file-chip');
-      if (!chip) return;
-      updateFloatingChipPreview(chip);
     });
 
     el.searchInput.addEventListener('input', renderProjectList);
@@ -3414,7 +2399,6 @@
     el.categoryTabs.addEventListener('click', (event) => {
       const button = event.target.closest('[data-category-filter]');
       if (!button) return;
-
       state.categoryFilter = button.getAttribute('data-category-filter') || 'All';
       renderCategoryTabs();
       renderProjectList();
@@ -3428,30 +2412,29 @@
     });
 
     el.deleteBtn.addEventListener('click', () => {
-      if (!state.editingId) return;
-      deleteProjectById(state.editingId);
+      if (state.editingId) deleteProjectById(state.editingId);
     });
 
     el.projectForm.addEventListener('submit', saveProject);
 
-    el.projectList.addEventListener('click', (e) => {
-      const deleteBtn = e.target.closest('[data-delete-id]');
+    el.projectList.addEventListener('click', (event) => {
+      const deleteBtn = event.target.closest('[data-delete-id]');
       if (deleteBtn) {
-        e.stopPropagation();
+        event.stopPropagation();
         deleteProjectById(deleteBtn.getAttribute('data-delete-id'));
         return;
       }
 
-      const editBtn = e.target.closest('[data-edit-id]');
+      const editBtn = event.target.closest('[data-edit-id]');
       if (editBtn) {
-        e.stopPropagation();
+        event.stopPropagation();
         loadProjectById(editBtn.getAttribute('data-edit-id'));
         return;
       }
 
-      const deleteDraftBtn = e.target.closest('[data-delete-draft]');
+      const deleteDraftBtn = event.target.closest('[data-delete-draft]');
       if (deleteDraftBtn) {
-        e.stopPropagation();
+        event.stopPropagation();
         state.hasDraftCard = false;
         setEditingMode(null);
         setStatus('');
@@ -3459,22 +2442,21 @@
         return;
       }
 
-      const draft = e.target.closest('[data-select-draft]');
-      if (draft) {
+      if (event.target.closest('[data-select-draft]')) {
         state.hasDraftCard = true;
         renderProjectList();
         return;
       }
 
-      const card = e.target.closest('[data-select-id]');
-      if (card) {
-        loadProjectById(card.getAttribute('data-select-id'));
-      }
+      const card = event.target.closest('[data-select-id]');
+      if (card) loadProjectById(card.getAttribute('data-select-id'));
     });
 
     renderCategoryTabs();
     renderPreview();
     renderFileLists();
+    setProjectId(generateNextProjectId());
+    setProjectYear(getCurrentYear());
     fetchProjects();
   </script>
 </body>

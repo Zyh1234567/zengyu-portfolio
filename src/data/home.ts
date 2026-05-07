@@ -23,7 +23,7 @@ export const HOME_DATA: Record<Language, HomeContent> = {
     ],
     intro: 'Design is just moving things around until it looks right….',
     selectedWorks: '精选作品',
-    years: '[ 20XX — 20XX ]'
+    years: '[ 2025 — 2026 ]'
   },
   en: {
     heroItems: [
@@ -34,6 +34,6 @@ export const HOME_DATA: Record<Language, HomeContent> = {
     ],
     intro: 'Design is just moving things around until it looks right….',
     selectedWorks: 'Selected Works',
-    years: '[ 20XX — 20XX ]'
+    years: '[ 2025 — 2026 ]'
   }
 };
