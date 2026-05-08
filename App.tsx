@@ -4,13 +4,11 @@ import Matter from 'matter-js';
 import { Sidebar } from './components/Sidebar';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioSection } from './components/PortfolioSection';
-import { ArticleSection } from './components/ArticleSection';
 import { TimelineSection } from './components/TimelineSection';
 import { MusicPlayer } from './components/MusicPlayer';
 import { Mail, RotateCcw, MessageCircle, CircleUserRound, Check, Copy } from 'lucide-react';
 import { NAV_ITEMS } from './src/data/navigation';
 import { CONTACT_DATA } from './src/data/contact';
-import { ARTICLES_PAGE_DATA } from './src/data/articles';
 import { PORTFOLIO_PAGE_DATA } from './src/data/portfolioPage';
 import { Language, Category } from './types';
 
@@ -27,7 +25,6 @@ function App() {
   const [copied, setCopied] = useState<string | null>(null);
   
   const [portfolioCategory, setPortfolioCategory] = useState<string>('All');
-  const [isArticleDetailOpen, setIsArticleDetailOpen] = useState(false);
   
   const [gravityActive, setGravityActive] = useState(false);
 
@@ -76,7 +73,6 @@ function App() {
 
   // Scroll to top when activeTab changes
   useEffect(() => {
-    setIsArticleDetailOpen(false);
     window.scrollTo(0, 0);
   }, [activeTab]);
 
@@ -508,22 +504,6 @@ function App() {
                </p>
              </div>
              <PortfolioSection language={language} externalFilter={portfolioCategory} />
-          </div>
-        );
-      case 'articles':
-        return (
-          <div className="pt-4 w-full max-w-[96vw] mx-auto">
-             {!isArticleDetailOpen && (
-               <div className="mb-10 md:mb-12 flex flex-col items-center text-center">
-                 <h1 className="text-[8vw] leading-none font-black mb-6 text-black dark:text-white transition-colors duration-300">
-                   {ARTICLES_PAGE_DATA[language].title}
-                 </h1>
-                 <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-2xl font-medium transition-colors duration-300">
-                   {ARTICLES_PAGE_DATA[language].description}
-                 </p>
-               </div>
-             )}
-             <ArticleSection language={language} onDetailChange={setIsArticleDetailOpen} />
           </div>
         );
       case 'about':

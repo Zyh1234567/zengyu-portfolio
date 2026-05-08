@@ -7,46 +7,30 @@ export const GENERATED_PROJECTS = [
     order: 1,
     category: `DESIGN`,
     title: {
-      zh: `碳纤维雨伞非常好看好看看看看看看`,
-      en: `Beautiful Carbon Fiber Umbrella`,
+      zh: `亚马逊电商设计作品·主图`,
+      en: `Amazon E-commerce Design Works: Main Images`,
     },
     cover: `/images/projects/1/cover.png`,
     gallery:     [
           "/images/projects/1/01.png",
           "/images/projects/1/02.png",
           "/images/projects/1/03.png",
-          "/images/projects/1/04.png"
+          "/images/projects/1/04.png",
+          "/images/projects/1/05.png",
+          "/images/projects/1/06.png",
+          "/images/projects/1/07.png"
     ],
     tools:     [
           "PS",
-          "AI"
+          "AI",
+          "Blender",
+          "C4D",
+          "KS"
     ],
     year: `2026`,
     description: {
-      zh: `好品质大家看得见的啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊1111111111111111111111111111111111111111111111111啊啊啊啊啊啊啊啊啊啊啊1111111`,
-      en: `Good quality`,
-    },
-  },
-  {
-    id: `3`,
-    order: 3,
-    category: `DEV`,
-    title: {
-      zh: `12222333`,
-      en: `444444111`,
-    },
-    cover: `/images/projects/3/cover.png`,
-    gallery:     [
-          "/images/projects/3/01.png",
-          "/images/projects/3/02.png",
-          "/images/projects/3/03.png",
-          "/images/projects/3/04.png"
-    ],
-    tools:     [],
-    year: `2026`,
-    description: {
-      zh: `1111122233`,
-      en: `122223334`,
+      zh: `针对一款碳纤维伞进行主图设计，主要是凸显产品差异性-把柄，并且梳理主图卖点流程和顺序，并生成额外的排版设计，优化步骤`,
+      en: `Design the main image for a carbon fiber umbrella by highlighting the handle as the product differentiator, organize the flow and sequence of the main image selling points, generate additional layout designs, and optimize the steps.`,
     },
   }
 ];

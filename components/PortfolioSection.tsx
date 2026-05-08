@@ -41,6 +41,11 @@ const uniqueList = (items: string[]) => {
   return Array.from(new Set(items.map((item) => item.trim()).filter(Boolean)));
 };
 
+const getProjectToolLabel = (tags?: string[]) => {
+  const cleaned = uniqueList(tags || []);
+  return cleaned.length > 0 ? cleaned.join('丨') : 'PHO';
+};
+
 const getPortfolioCategoryLabel = (language: Language, category: string) => {
   const labelMap: Record<Language, Record<string, string>> = {
     zh: {
@@ -85,7 +90,7 @@ const toProject = (item: GeneratedProjectItem, language: Language): Project => {
   const title = item.title?.[language] || item.title?.zh || item.title?.en || item.id;
   const description =
     item.description?.[language] || item.description?.zh || item.description?.en || '';
-  const gallery = uniqueList([item.cover, ...(item.gallery || [])]);
+  const gallery = uniqueList(item.gallery || []);
   const tools = item.tools || [];
 
   return {
@@ -96,14 +101,12 @@ const toProject = (item: GeneratedProjectItem, language: Language): Project => {
     description,
     image: item.cover,
     gallery,
-    tags: tools.length > 0 ? tools : [item.category],
+    tags: tools.length > 0 ? tools : ['PHO'],
     role: language === 'zh' ? '视觉设计 / 内容整理' : 'Visual Design / Content Curation',
     roleDetail:
       tools.length > 0
         ? tools.join(' / ')
-        : language === 'zh'
-          ? '由表格内容自动生成。'
-          : 'Generated from the project spreadsheet.',
+        : 'PHO',
     concept: description,
     awards: []
   } as Project;
@@ -208,10 +211,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
   }, [selectedProject]);
 
   const currentGallery = displayProject
-    ? displayProject.gallery || PHOTOGRAPHY_GALLERY[displayProject.id] || []
+    ? uniqueList(displayProject.gallery || PHOTOGRAPHY_GALLERY[displayProject.id] || []).filter(
+        (src) => src !== displayProject.image
+      )
     : [];
 
-  const heroGallery = displayProject?.gallery || [];
+  const heroGallery = displayProject
+    ? uniqueList(displayProject.gallery || []).filter((src) => src !== displayProject.image)
+    : [];
 
   const handlePrev = (e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -427,16 +434,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                 </div>
 
                 {/* Tags */}
-                <div className="mt-4 min-h-[30px] flex flex-wrap gap-2 md:gap-3">
-                  {(project.tags && project.tags.length > 0) &&
-                    project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] md:text-xs font-bold font-mono text-gray-400 dark:text-gray-500 uppercase tracking-wider border border-gray-200 dark:border-gray-800 px-2 py-1 rounded-md"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
+                <div className="mt-4 min-h-[30px] flex items-center min-w-0">
+                  <span
+                    className="inline-flex h-[30px] max-w-full items-center justify-center truncate text-[10px] md:text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider border border-gray-200 dark:border-gray-800 px-2.5 rounded-md leading-none"
+                    title={getProjectToolLabel(project.tags)}
+                  >
+                    {getProjectToolLabel(project.tags)}
+                  </span>
                 </div>
               </>
             )}
@@ -568,7 +572,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                           w-full bg-gray-200 dark:bg-gray-800 relative group group-modal-media shrink-0
                           ${
                             heroGallery.length > 0
-                              ? 'max-h-[58vh] md:max-h-[68vh] flex items-center justify-center overflow-hidden'
+                              ? 'aspect-video flex items-center justify-center overflow-hidden'
+                              : usingGeneratedProjects
+                              ? 'aspect-video flex items-center justify-center overflow-hidden'
                               : displayProject.figmaUrl || displayProject.websiteUrl
                               ? 'h-[60vh] md:h-[80vh]'
                               : displayProject.videoUrl || displayProject.bilibiliId
@@ -616,7 +622,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                               src={heroGallery[heroSlideIndex]}
                               alt={`${displayProject.title} ${heroSlideIndex + 1}`}
                               referrerPolicy="no-referrer"
-                              className="max-w-full max-h-[58vh] md:max-h-[68vh] object-contain cursor-zoom-in"
+                              className="w-full h-full object-contain cursor-zoom-in"
                               onClick={() => setLightboxIndex(heroSlideIndex)}
                             />
 
@@ -668,6 +674,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language, ex
                               </>
                             )}
                           </>
+                        ) : usingGeneratedProjects ? (
+                          <div className="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 text-sm font-bold">
+                            {language === 'zh' ? '暂无详情图' : 'No detail images'}
+                          </div>
                         ) : (
                           <>
                             {displayProject.image && !displayProject.image.includes('picsum') ? (
